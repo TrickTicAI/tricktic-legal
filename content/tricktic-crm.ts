@@ -1,5 +1,13 @@
 import type { AppDocument } from "./types";
 
+// Free version (TrickTic-CRM owner report crm-free-launch, Daniel 2026-11-30,
+// "add them"): the terms describe the free version anyone can sign up for, the
+// 7-day trial and the full version; TrickTic may change the free version's
+// contents, limits or price with 30 days' email notice and charges nothing
+// without the owner's upgrade; invoicing, receipts and signup leave "Not
+// included". The privacy policy follows: open signup, and issued receipts and
+// tax documents (CRM-423 own invoicing, Israel Invoice allocation, CRM-534).
+
 // Published from the client privacy information and pilot terms Daniel approved
 // on 2026-10-05 (TrickTic-CRM repository, docs/pilot/client/{privacy,terms}.md,
 // with the owner choices in docs/pilot/decisions.md). Owner changes on
@@ -84,11 +92,11 @@ export const trickticCrmPrivacyPolicy: AppDocument = {
   slug: "tricktic-crm",
   appName: "TrickTic-CRM",
   title: "TrickTic-CRM Privacy Policy",
-  lastUpdated: "Effective: November 17, 2026",
+  lastUpdated: "Effective: November 30, 2026",
   description: "What TrickTic-CRM stores, including conversations, the assistant, automatic follow-ups, calls, contracts, health declarations, questionnaires, payment records, bookings, recommendations and referrals, who processes it, how long it is kept and how to export or delete it.",
   intro: [
-    { type: "linked-paragraph", parts: ["Effective 2026-11-17. Provider: TrickTic, operated by Daniel Shedrinsky. Questions or requests: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
-    { type: "paragraph", text: "This policy covers TrickTic-CRM at crm.tricktic.com, a workspace for the leads and conversations that businesses receive from their landing pages, Instagram, WhatsApp, phone calls and booking page. Access is by invitation." },
+    { type: "linked-paragraph", parts: ["Effective 2026-11-30. Provider: TrickTic, operated by Daniel Shedrinsky. Questions or requests: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
+    { type: "paragraph", text: "This policy covers TrickTic-CRM at crm.tricktic.com, a workspace for the leads and conversations that businesses receive from their landing pages, Instagram, WhatsApp, phone calls and booking page. Anyone can sign up for its free version with a Google account; other access is by invitation." },
     { type: "paragraph", text: "Some parts of CRM are switched on by TrickTic for each business separately: the assistant, automatic follow-ups, the voice assistant, contracts and quotes, payment records, the booking page, health declarations and consent forms, questionnaires, the customer page, recommendations and referral links. A part that is off for your business collects nothing for it." },
   ],
   sections: [
@@ -128,7 +136,7 @@ export const trickticCrmPrivacyPolicy: AppDocument = {
         ["Your login: the email address and account identifier Google returns", "Google sign-in"],
         ["History and audit records of changes, exports and deletions", "CRM"],
       ] },
-      { type: "paragraph", text: "CRM records the amounts and payments you enter. It does not take payments, create payment links, store card details or issue invoices or receipts, and a payment record or quote is not a tax document." },
+      { type: "paragraph", text: "CRM records the amounts and payments you enter. It does not take payments, create payment links or store card details, and a payment record or quote is not a tax document. When you press to issue a receipt or tax document, CRM keeps it with your business's details and the recipient's name and, if you enter them, their address, phone, email and tax ID. For a tax invoice that needs an allocation number, CRM sends the Israel Tax Authority the document's number, type, date and amounts, your business number and the recipient's tax ID and name, through the Tax Authority login you connect. Issued documents are kept for the period the tax law requires, also after a client or your account is deleted, and then deleted." },
       { type: "paragraph", text: "CRM sends a message to a customer only in these cases: when you write it and press send, one message to one person; when you press send on a contract or quote, one email to one person, and after they answer it, a copy of the signed contract or answered quote to them; when the assistant is on for that channel, as described below; when automatic follow-ups are on, up to three follow-ups to a customer who stopped answering, as described below; and the confirmation and change emails of a booking, sent to the customer who booked if they gave an email address. It does not send in bulk, and apart from automatic follow-ups it does not send on a schedule or send paid template messages." },
       { type: "paragraph", text: "The assistant is an AI feature that TrickTic switches on for a business. It can suggest a reply that you edit and send yourself. If TrickTic also switches on its replies for an Instagram or WhatsApp account, it answers a customer who writes to you, only while the channel's free reply time is open, and passes the conversation to you when it cannot answer. It answers only from your knowledge card and the current conversation. It does not see files, notes, payments, contracts, other clients or other businesses, and it does not write first, book, change records or send anything other than its reply. It stops in a conversation you answer yourself, pause or mark as personal." },
       { type: "paragraph", text: "When the assistant is on, you can also ask it for a short summary of one client's conversation, written from that client's messages, form texts and your notes on them and marked as written by the AI. It may suggest the client's name, what they need and their budget; a suggestion changes nothing until you accept it. A summary is written again by itself when new messages arrive. You can also ask it for a first draft of a quote or contract, from your price list, the template you choose and that client's conversation; the draft stays yours to edit and send." },
@@ -215,11 +223,11 @@ export const trickticCrmTermsOfUse: AppDocument = {
   slug: "tricktic-crm",
   appName: "TrickTic-CRM",
   title: "TrickTic-CRM Pilot Terms",
-  lastUpdated: "Effective: November 17, 2026",
-  description: "Terms for the invitation-only TrickTic-CRM pilot: service scope, messaging, the assistant, automatic follow-ups, calls, contracts, health declarations, questionnaires and payment records, responsibilities, support and ending the pilot.",
+  lastUpdated: "Effective: November 30, 2026",
+  description: "Terms for TrickTic-CRM during its pilot: the free version, the trial and the full version, service scope, messaging, the assistant, automatic follow-ups, calls, contracts, health declarations, questionnaires and payment records, responsibilities, support and ending the pilot.",
   intro: [
-    { type: "linked-paragraph", parts: ["Effective 2026-11-17. Provider: TrickTic, operated by Daniel Shedrinsky. Support: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
-    { type: "paragraph", text: "These terms apply to the invitation-only TrickTic-CRM pilot at crm.tricktic.com." },
+    { type: "linked-paragraph", parts: ["Effective 2026-11-30. Provider: TrickTic, operated by Daniel Shedrinsky. Support: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
+    { type: "paragraph", text: "These terms apply to TrickTic-CRM at crm.tricktic.com during its pilot: the free version anyone can sign up for, the trial and the full version." },
   ],
   sections: [
     { heading: "The service", blocks: [
@@ -251,13 +259,21 @@ export const trickticCrmTermsOfUse: AppDocument = {
         "recommendations: a client writes a recommendation and agrees to publish it, and after your approval it appears on your recommendations page,",
         "referral links: a client shares a link, the friend leaves their details, and CRM records who brought whom and the thanks you give.",
       ] },
-      { type: "paragraph", text: "Not included: invoicing, receipts, taking payments, payment links, billing, bulk sending, scheduled sending and paid template messages other than automatic follow-ups, calls made by an AI assistant, teams with several users, and public signup." },
+      { type: "paragraph", text: "Not included: taking payments, payment links, billing, bulk sending, scheduled sending and paid template messages other than automatic follow-ups, calls made by an AI assistant, and teams with several users." },
+    ] },
+    { heading: "Free version, trial and full version", blocks: [
+      { type: "list", items: [
+        "The free version includes Instagram and Facebook page automations (conversation scripts, private replies to comments and stories, and buttons), the Instagram and Messenger conversations of the accounts you connect, and issuing your business's receipts and tax documents. It is free and has no fixed end date.",
+        "Everything else these terms describe is the full version.",
+        "A business opened by signing up on the website gets the full version for a 7-day trial. When the trial ends, the business returns to the free version. What you added during the trial stays stored and opens again if you upgrade, and you can export or delete it at any time.",
+        "Businesses TrickTic invited to the pilot keep the full version free of charge until TrickTic tells them otherwise, at least 30 days before.",
+        "TrickTic may change what the free version includes, add limits to it, such as a number of conversations or automations, or set a price for a part of it. TrickTic tells you by email at least 30 days before such a change takes effect, and you can export your data before it does.",
+      ] },
     ] },
     { heading: "Price", blocks: [
       { type: "list", items: [
-        "The pilot is free and has no fixed end date. This includes the assistant and the voice assistant when TrickTic switches them on.",
         "CRM sends only inside the channel's free reply time, except a WhatsApp template message that Meta approved for an automatic follow-up, which Meta may charge you for. What Meta charges for an account you connect is between you and Meta.",
-        "If TrickTic introduces pricing, it tells you at least 30 days before. Nothing is charged without a separate written agreement.",
+        "If TrickTic introduces pricing, it tells you at least 30 days before. Nothing is charged unless you choose to upgrade and agree to the price shown to you.",
       ] },
     ] },
     { heading: "Availability and support", blocks: [
@@ -285,7 +301,7 @@ export const trickticCrmTermsOfUse: AppDocument = {
         "Health declarations and consent forms: the example forms are a starting point, not legal advice. Review and adapt an example before you use it, ask only what you need for the service, choose how long answers are kept, and obtain any consent the law requires. Your own privacy notice must tell your clients that their answers are kept by your service providers. TrickTic does not check your forms.",
         "Publish only recommendations your client approved, and do not offer anything in return for a review. Show a client's name on a referral page only if they agreed.",
         "Before and after photos and client files: add only what your client knows about, and show a photo only with their consent.",
-        "Payment records are for your own tracking. They are not invoices, receipts or tax documents; issue those in the software you use for them. CRM does not check your payment details or move money.",
+        "Payment records are for your own tracking. They are not invoices, receipts or tax documents. A receipt or tax document is issued only when you press to issue it, for one person. You are responsible for its details, for your business's registration and for reporting to the tax authorities. CRM does not check your payment details or move money.",
       ] },
     ] },
     { heading: "TrickTic's responsibilities", blocks: [
@@ -307,7 +323,7 @@ export const trickticCrmTermsOfUse: AppDocument = {
       ] },
     ] },
     { heading: "No warranty and limitation of liability", blocks: [
-      { type: "paragraph", text: "The pilot is provided free of charge, “as is” and “as available”, without any warranty that it will be uninterrupted, error-free, secure or suitable for a particular purpose." },
+      { type: "paragraph", text: "The service is provided “as is” and “as available”, without any warranty that it will be uninterrupted, error-free, secure or suitable for a particular purpose." },
       { type: "paragraph", text: "To the fullest extent permitted by applicable law, TrickTic and Daniel Shedrinsky are not liable for any loss or damage arising from your use of, or inability to use, the service. This includes lost, delayed or duplicated leads, messages, calls or files; messages, contracts or quotes that are not sent or not delivered; missed follow-ups, bookings or email notices; replies, summaries or transcripts written by the assistant or the voice assistant, and follow-up messages written and sent automatically; the validity or enforceability of a contract, quote or electronic signature; the content of the health declarations, consent forms and questionnaires you use; payment records you enter; outages or errors; third-party services, including Meta (Instagram and WhatsApp), the limits or suspensions Meta applies to an account, the AI model and voice-agent providers, and the sites and integration services that send submissions; and lost profits, lost business or any indirect, incidental or consequential damage. You are responsible for how you contact and handle your leads." },
       { type: "paragraph", text: "Nothing in these terms excludes liability that cannot lawfully be excluded, such as liability for fraud, intentional harm or gross negligence, or for death or personal injury caused by negligence, or takes away mandatory consumer rights or remedies." },
     ] },

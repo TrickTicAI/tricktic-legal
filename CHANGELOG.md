@@ -11,6 +11,22 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.6.8] - 2026-11-30
+
+### Changed
+
+- TrickTic-CRM pilot terms (Daniel, 2026-11-30, owner report crm-free-launch):
+  a free version anyone can sign up for (Instagram and Facebook page
+  automations, their conversations, and issuing receipts and tax documents),
+  a 7-day trial of the full version for a website sign-up, invited pilot
+  businesses keep the full version free until told otherwise with 30 days'
+  notice, and TrickTic may change the free version's contents, limits or price
+  with 30 days' email notice; nothing is charged unless the owner upgrades and
+  agrees to the price. Invoicing, receipts and signup leave "Not included".
+- TrickTic-CRM privacy policy: open signup for the free version, and the data
+  kept and sent to the Israel Tax Authority when the owner issues a receipt or
+  tax document, kept for the period the tax law requires.
+
 ## [1.6.7] - 2026-11-17
 
 ### Changed
