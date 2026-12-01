@@ -7,6 +7,9 @@ import type { AppDocument } from "./types";
 // without the owner's upgrade; invoicing, receipts and signup leave "Not
 // included". The privacy policy follows: open signup, and issued receipts and
 // tax documents (CRM-423 own invoicing, Israel Invoice allocation, CRM-534).
+// Trial from «לשדרוג» (owner report crm-free-launch-status, Daniel 2026-12-01,
+// "publish"): sign-up opens the free version; the owner starts one trial of a
+// length shown first; TrickTic may give a longer one, such as a pilot (CRM-796).
 
 // Published from the client privacy information and pilot terms Daniel approved
 // on 2026-10-05 (TrickTic-CRM repository, docs/pilot/client/{privacy,terms}.md,
@@ -223,10 +226,10 @@ export const trickticCrmTermsOfUse: AppDocument = {
   slug: "tricktic-crm",
   appName: "TrickTic-CRM",
   title: "TrickTic-CRM Pilot Terms",
-  lastUpdated: "Effective: November 30, 2026",
+  lastUpdated: "Effective: December 1, 2026",
   description: "Terms for TrickTic-CRM during its pilot: the free version, the trial and the full version, service scope, messaging, the assistant, automatic follow-ups, calls, contracts, health declarations, questionnaires and payment records, responsibilities, support and ending the pilot.",
   intro: [
-    { type: "linked-paragraph", parts: ["Effective 2026-11-30. Provider: TrickTic, operated by Daniel Shedrinsky. Support: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
+    { type: "linked-paragraph", parts: ["Effective 2026-12-01. Provider: TrickTic, operated by Daniel Shedrinsky. Support: ", { text: "support@tricktic.com", href: "mailto:support@tricktic.com" }, "."] },
     { type: "paragraph", text: "These terms apply to TrickTic-CRM at crm.tricktic.com during its pilot: the free version anyone can sign up for, the trial and the full version." },
   ],
   sections: [
@@ -265,7 +268,7 @@ export const trickticCrmTermsOfUse: AppDocument = {
       { type: "list", items: [
         "The free version includes Instagram and Facebook page automations (conversation scripts, private replies to comments and stories, and buttons), the Instagram and Messenger conversations of the accounts you connect, and issuing your business's receipts and tax documents. It is free and has no fixed end date.",
         "Everything else these terms describe is the full version.",
-        "A business opened by signing up on the website gets the full version for a 7-day trial. When the trial ends, the business returns to the free version. What you added during the trial stays stored and opens again if you upgrade, and you can export or delete it at any time.",
+        "A business that signs up, on the website or in the iPhone app, starts with the free version. Its owner can start one free trial of the full version from «לשדרוג»; the trial's length is shown before it starts. TrickTic may give a business a longer trial, for example as a pilot. When a trial ends, the business keeps the free version and its data. What you added during the trial stays stored and opens again if you upgrade, and you can export or delete it at any time.",
         "Businesses TrickTic invited to the pilot keep the full version free of charge until TrickTic tells them otherwise, at least 30 days before.",
         "TrickTic may change what the free version includes, add limits to it, such as a number of conversations or automations, or set a price for a part of it. TrickTic tells you by email at least 30 days before such a change takes effect, and you can export your data before it does.",
       ] },

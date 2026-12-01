@@ -11,6 +11,16 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.6.9] - 2026-12-01
+
+### Changed
+
+- TrickTic-CRM pilot terms (Daniel, 2026-12-01, owner report
+  crm-free-launch-status): a sign-up, on the website or in the iPhone app,
+  starts with the free version; the owner starts one free trial of the full
+  version from «לשדרוג», its length shown before it starts; TrickTic may give a
+  longer trial, for example as a pilot (CRM-796).
+
 ## [1.6.8] - 2026-11-30
 
 ### Changed
