@@ -107,7 +107,7 @@ test("CRM terms keep the free pilot, support and liability boundaries", () => {
     "Provider: TrickTic, operated by Daniel Shedrinsky",
     "opening a link does not record contact; you mark contact yourself",
     "It is free and has no fixed end date.",
-    "gets the full version for a 7-day trial. When the trial ends, the business returns to the free version.",
+    "starts with the free version. Its owner can start one free trial of the full version from «לשדרוג»; the trial's length is shown before it starts. TrickTic may give a business a longer trial, for example as a pilot.",
     "TrickTic may change what the free version includes, add limits to it, such as a number of conversations or automations, or set a price for a part of it. TrickTic tells you by email at least 30 days before such a change takes effect",
     "Nothing is charged unless you choose to upgrade and agree to the price shown to you.",
     "answered within 7 working days",
