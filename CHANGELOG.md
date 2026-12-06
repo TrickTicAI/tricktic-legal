@@ -11,6 +11,16 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.6.10] - 2026-12-06
+
+### Changed
+
+- TrickTic Studio privacy policy (Daniel, 2026-12-06, owner report
+  studio-tts-495): to turn recordings into captions, Studio sends their speech
+  audio to a third-party transcription service; transcription may also run on
+  hardware TrickTic operates. Providers are still not named. Effective
+  2026-12-06.
+
 ## [1.6.9] - 2026-12-01
 
 ### Changed

@@ -25,6 +25,8 @@ test("Studio privacy keeps its provider, retention and deletion clauses", () => 
     "An email delivery provider sends invitation and reminder emails.",
     "This overview does not include your videos, clips, transcripts, scripts, project names or Copilot conversations.",
     "Records of invitation and reminder emails are kept for 30 days.",
+    "Effective 2026-12-06.",
+    "To turn your recordings into captions, Studio sends their speech audio to a third-party transcription service.",
     "An invitation that is never used is deleted 30 days after it expires or is revoked.",
   ]) assert.ok(visible.includes(clause), clause);
   assert.ok(links(html).some((link) => link.href === "mailto:contact@tricktic.com"));
@@ -38,7 +40,6 @@ test("Studio privacy keeps its provider, retention and deletion clauses", () => 
 test("Studio privacy names TypeSafe's Jev and what it receives (TTS-334)", () => {
   const visible = mainText(readBuilt("tricktic-studio/privacy.html"));
   for (const clause of [
-    "Effective 2026-11-05.",
     "TypeSafe's Jev, a decision model that chooses among fixed answers and writes no text",
     "Studio pays for it with the owner's TypeSafe account; you never provide a key.",
     "one caption line with the line before and after it",
