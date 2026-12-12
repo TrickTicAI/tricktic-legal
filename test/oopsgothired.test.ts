@@ -81,7 +81,7 @@ test("OopsGotHired privacy notice keeps its key clauses in English", () => {
     "the Meta Pixel loads and sets the cookies _fbp and _fbc",
     "our server sends Meta the same event through the Conversions API",
     "We never send Meta your phone number, email address, name or CV.",
-    "You can withdraw consent at any time through the “cookie settings” link on the landing page.",
+    "You can withdraw consent at any time through the “Cookie settings” link on the landing page.",
     "(localStorage, key djob.ad-consent.v1)",
     "We are responsible, jointly with Meta Platforms Ireland Limited, for collecting this data on our page and transmitting it to Meta.",
     "it does as a separate controller",
