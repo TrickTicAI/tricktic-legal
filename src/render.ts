@@ -1,4 +1,4 @@
-import type { LegalBlock, LegalDocument } from "../content/index.ts";
+import type { LegalBlock, LegalDocument, LegalSection } from "../content/index.ts";
 import { SITE_ORIGIN, canonicalUrl, documentPages, outputFile } from "./site.ts";
 import type { DocumentPage } from "./site.ts";
 
@@ -186,24 +186,79 @@ function renderBlock(block: LegalBlock): string[] {
   }
 }
 
+type DocumentText = {
+  title: string;
+  lastUpdated: string;
+  intro: LegalBlock[];
+  sections: LegalSection[];
+};
+
+function renderText(text: DocumentText): string[] {
+  return [
+    `<h1 class="title">${escapeText(text.title)}</h1>`,
+    `<p class="updated">${escapeText(text.lastUpdated)}</p>`,
+    ...text.intro.flatMap(renderBlock),
+    ...text.sections.flatMap((section) => [
+      `<section>`,
+      ...indent(
+        [
+          `<h2 class="heading">${escapeText(section.heading)}</h2>`,
+          ...section.blocks.flatMap(renderBlock),
+        ],
+        1
+      ),
+      `</section>`,
+    ]),
+  ];
+}
+
+// Each language's own name, shown in the language links of a multilingual page.
+const LANGUAGE_NAMES: Record<string, string> = { pl: "Polski", en: "English" };
+
+function languageName(lang: string): string {
+  const name = LANGUAGE_NAMES[lang];
+  if (!name) throw new Error(`No language name for "${lang}": add it to LANGUAGE_NAMES`);
+  return name;
+}
+
+/** The page language: a document's own `lang`, or English. */
+export function documentLang(doc: LegalDocument): string {
+  return doc.lang ?? "en";
+}
+
+/** The <title> of a document page: every language version's title. */
+export function pageTitle(doc: LegalDocument): string {
+  return [doc, ...(doc.translations ?? [])].map((text) => text.title).join(" / ");
+}
+
+/** The title the English index lists a document under: its English version's. */
+export function listingTitle(doc: LegalDocument): string {
+  if (documentLang(doc) === "en") return doc.title;
+  return doc.translations?.find((text) => text.lang === "en")?.title ?? doc.title;
+}
+
 function renderDocument(doc: LegalDocument): string[] {
+  if (!doc.translations?.length) {
+    return [`<main class="document">`, ...indent(renderText(doc), 1), `</main>`];
+  }
+  // One page, several languages: links to each version first, then each
+  // version in its own article with its own lang, so a screen reader and a
+  // translation tool read each in the right language.
+  const versions = [{ ...doc, lang: documentLang(doc) }, ...doc.translations];
   return [
     `<main class="document">`,
     ...indent(
       [
-        `<h1 class="title">${escapeText(doc.title)}</h1>`,
-        `<p class="updated">${escapeText(doc.lastUpdated)}</p>`,
-        ...doc.intro.flatMap(renderBlock),
-        ...doc.sections.flatMap((section) => [
-          `<section>`,
-          ...indent(
-            [
-              `<h2 class="heading">${escapeText(section.heading)}</h2>`,
-              ...section.blocks.flatMap(renderBlock),
-            ],
-            1
-          ),
-          `</section>`,
+        `<p class="paragraph">${versions
+          .map(
+            (version) =>
+              `<a class="link" href="#${escapeAttribute(version.lang)}" lang="${escapeAttribute(version.lang)}">${escapeText(languageName(version.lang))}</a>`
+          )
+          .join(" · ")}</p>`,
+        ...versions.flatMap((version) => [
+          `<article id="${escapeAttribute(version.lang)}" lang="${escapeAttribute(version.lang)}">`,
+          ...indent(renderText(version), 1),
+          `</article>`,
         ]),
       ],
       1
@@ -214,6 +269,8 @@ function renderDocument(doc: LegalDocument): string[] {
 
 type Head = {
   title: string;
+  /** The <html lang>; English unless given. */
+  lang?: string;
   description?: string;
   robots: "index, follow" | "noindex, nofollow";
   canonical?: string;
@@ -250,7 +307,7 @@ function renderPage(head: Head, main: string[]): string {
   return [
     "<!doctype html>",
     GENERATED_NOTE,
-    `<html lang="en">`,
+    `<html lang="${escapeAttribute(head.lang ?? "en")}">`,
     `<head>`,
     ...indent(meta, 1).map((line) => line.trimEnd()),
     `</head>`,
@@ -265,7 +322,8 @@ function renderPage(head: Head, main: string[]): string {
 export function renderDocumentPage(page: DocumentPage): string {
   return renderPage(
     {
-      title: page.doc.title,
+      title: pageTitle(page.doc),
+      lang: documentLang(page.doc),
       description: page.doc.description,
       robots: page.indexable ? "index, follow" : "noindex, nofollow",
       canonical: canonicalUrl(page.path),
@@ -316,7 +374,7 @@ export function renderIndexPage(): string {
                 ...indent(
                   pages.map(
                     (page) =>
-                      `<li><a class="link" href="${escapeAttribute(page.path)}">${escapeText(page.doc.title)}</a></li>`
+                      `<li><a class="link" href="${escapeAttribute(page.path)}">${escapeText(listingTitle(page.doc))}</a></li>`
                   ),
                   1
                 ),
