@@ -17,8 +17,8 @@ All notable changes to what legal.tricktic.com serves. The format follows
 
 - OopsGotHired privacy notice (`/oopsgothired/privacy`) and terms of service
   (`/oopsgothired/terms`), each in Polish with an English translation after
-  it; the Polish text prevails (DJob card DJOB-19, drafts for Daniel's legal
-  review). The privacy notice extends the in-app notice the WhatsApp bot
+  it; both versions have the same standing (DJob card DJOB-19, reviewed by
+  Daniel). The service runs on a HOSTKEY server in France. The privacy notice extends the in-app notice the WhatsApp bot
   links to with the web app, the Chrome extension, consent-based Meta Pixel
   and Conversions API measurement on the landing page and first-party
   campaign attribution. The terms are the regulamin for a Polish

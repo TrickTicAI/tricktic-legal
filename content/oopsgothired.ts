@@ -4,7 +4,7 @@ import type { AppDocument } from "./types";
 // Daniel's legal review: the open questions are listed in the PR that added
 // these documents. The product targets tech job seekers in Poland, so each
 // page carries the Polish text first and the English translation after it
-// (see `LegalDocument.translations`); the Polish text prevails.
+// (see `LegalDocument.translations`); both versions have equal standing (Daniel, 2026-12-12).
 //
 // The privacy notice extends the in-app notice the WhatsApp bot links to (DJob
 // repository, apps/web/src/app/privacy/notice.ts, whose wording it keeps) with
@@ -28,7 +28,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
     "Jak OopsGotHired przetwarza dane osobowe. How OopsGotHired processes personal data.",
   intro: [
     { type: "paragraph", text: "Ta informacja wyjaśnia, jak przetwarzamy Twoje dane osobowe, gdy korzystasz z OopsGotHired: asystenta pracy na WhatsAppie, aplikacji internetowej i rozszerzenia przeglądarki Chrome, a także gdy odwiedzasz stronę, na którą prowadzą nasze reklamy." },
-    { type: "paragraph", text: "Poniżej znajduje się wersja angielska. W razie rozbieżności rozstrzyga wersja polska." },
+    { type: "paragraph", text: "Poniżej znajduje się wersja angielska o tej samej treści." },
   ],
   sections: [
     { heading: "Administrator", blocks: [
@@ -92,7 +92,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
       { type: "paragraph", text: "Pracodawcom i serwisom rekrutacyjnym, do których aplikujesz, wyłącznie na Twoje polecenie. Dane, które od nas otrzymają, przetwarzają na własnych zasadach." },
       { type: "paragraph", text: "Dostawcom usług, którzy przetwarzają dane w naszym imieniu:" },
       { type: "list", items: [
-        "HOSTKEY: serwer (VPS), na którym działa usługa i jej baza danych.",
+        "HOSTKEY: serwer (VPS) we Francji, na którym działa usługa i jej baza danych.",
         "Meta (WhatsApp Cloud API): przesyła wiadomości między Tobą a botem.",
         "Dostawca modelu AI, Anthropic lub OpenAI, zależnie od tego, którego używamy: otrzymuje tekst Twojego CV i treść ogłoszenia, żeby odczytać CV i przygotować jego wersję pod ofertę.",
         "Cloudflare (Email Routing, Workers i magazyn R2): odbiera i przechowuje e-maile przychodzące na Twój adres do aplikacji.",
@@ -129,7 +129,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
     lastUpdated: "Last updated: December 12, 2026",
     intro: [
       { type: "paragraph", text: "This notice explains how we process your personal data when you use OopsGotHired: a job assistant on WhatsApp, a web app and a Chrome browser extension, and when you visit the page our ads lead to." },
-      { type: "paragraph", text: "This is a translation of the Polish version above. If the two differ, the Polish version prevails." },
+      { type: "paragraph", text: "This is the English version of the Polish text above, with the same content." },
     ],
     sections: [
       { heading: "Controller", blocks: [
@@ -193,7 +193,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         { type: "paragraph", text: "Employers and recruitment sites you apply to, only when you ask. They process the data they receive under their own rules." },
         { type: "paragraph", text: "Service providers that process data on our behalf:" },
         { type: "list", items: [
-          "HOSTKEY: the server (VPS) that runs the service and its database.",
+          "HOSTKEY: the server (VPS) in France that runs the service and its database.",
           "Meta (WhatsApp Cloud API): carries messages between you and the bot.",
           "The AI model provider, Anthropic or OpenAI, whichever we use: receives the text of your CV and of the job ad, to read your CV and tailor it to the job.",
           "Cloudflare (Email Routing, Workers and R2 storage): receives and stores email sent to your application address.",
@@ -237,7 +237,7 @@ export const oopsGotHiredTermsOfService: AppDocument = {
     "Regulamin usługi OopsGotHired. Terms of service for OopsGotHired.",
   intro: [
     { type: "paragraph", text: "Ten regulamin określa zasady korzystania z OopsGotHired, usługi świadczonej drogą elektroniczną, w rozumieniu ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną." },
-    { type: "paragraph", text: "Poniżej znajduje się wersja angielska. W razie rozbieżności rozstrzyga wersja polska." },
+    { type: "paragraph", text: "Poniżej znajduje się wersja angielska o tej samej treści." },
   ],
   sections: [
     { heading: "1. Usługodawca", blocks: [
@@ -326,7 +326,7 @@ export const oopsGotHiredTermsOfService: AppDocument = {
     lastUpdated: "Last updated: December 12, 2026",
     intro: [
       { type: "paragraph", text: "These terms set out the rules for using OopsGotHired, a service provided by electronic means within the meaning of the Polish Act of 18 July 2002 on providing services by electronic means." },
-      { type: "paragraph", text: "This is a translation of the Polish version above. If the two differ, the Polish version prevails." },
+      { type: "paragraph", text: "This is the English version of the Polish text above, with the same content." },
     ],
     sections: [
       { heading: "1. Provider", blocks: [

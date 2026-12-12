@@ -30,8 +30,8 @@ for (const file of ["oopsgothired/privacy.html", "oopsgothired/terms.html"]) {
       links(html).slice(0, 2),
       [{ href: "#pl", text: "Polski" }, { href: "#en", text: "English" }]
     );
-    assert.ok(article(html, "pl").includes("W razie rozbieżności rozstrzyga wersja polska."));
-    assert.ok(article(html, "en").includes("If the two differ, the Polish version prevails."));
+    assert.ok(article(html, "pl").includes("Poniżej znajduje się wersja angielska o tej samej treści."));
+    assert.ok(article(html, "en").includes("This is the English version of the Polish text above, with the same content."));
     assert.ok(links(html).some((link) => link.href === "mailto:contact@tricktic.com"));
   });
 }
@@ -57,7 +57,7 @@ test("OopsGotHired privacy notice keeps its key clauses in Polish", () => {
     "(utm_source, utm_medium, utm_campaign, utm_content, utm_term)",
     "Te dane zostają u nas: nie przekazujemy ich Meta ani nikomu innemu.",
     "Kody, z których nikt nie skorzystał, zostają tylko jako anonimowe liczby.",
-    "HOSTKEY: serwer (VPS), na którym działa usługa i jej baza danych.",
+    "HOSTKEY: serwer (VPS) we Francji, na którym działa usługa i jej baza danych.",
     "Dostawca modelu AI, Anthropic lub OpenAI, zależnie od tego, którego używamy: otrzymuje tekst Twojego CV i treść ogłoszenia",
     "Cloudflare (Email Routing, Workers i magazyn R2)",
     "Amazon Web Services (Amazon SES)",
