@@ -11,6 +11,22 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.7.0] - 2026-12-12
+
+### Added
+
+- OopsGotHired privacy notice (`/oopsgothired/privacy`) and terms of service
+  (`/oopsgothired/terms`), each in Polish with an English translation after
+  it; both versions have the same standing (DJob card DJOB-19, reviewed by
+  Daniel). The service runs on a HOSTKEY server in France. The privacy notice extends the in-app notice the WhatsApp bot
+  links to with the web app, the Chrome extension, consent-based Meta Pixel
+  and Conversions API measurement on the landing page and first-party
+  campaign attribution. The terms are the regulamin for a Polish
+  electronically supplied service.
+- A document can carry further language versions (`translations`): the page
+  takes the document's `lang`, links to each version, and renders each in its
+  own `lang`-tagged article. Single-language pages are unchanged.
+
 ## [1.6.10] - 2026-12-06
 
 ### Changed

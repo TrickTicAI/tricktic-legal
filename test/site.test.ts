@@ -27,7 +27,16 @@ const PUBLISHED_PATHS = [
   "/tricktic-dictate/delete-account",
   "/tiktok-privacy",
   "/tiktok-terms",
+  "/oopsgothired/privacy",
+  "/oopsgothired/terms",
 ];
+
+// Pages whose main language is not English, by built file. Each carries its
+// other language versions in lang-tagged articles (test/oopsgothired.test.ts).
+const PAGE_LANGS: Record<string, string> = {
+  "oopsgothired/privacy.html": "pl",
+  "oopsgothired/terms.html": "pl",
+};
 
 const htmlFiles = [
   ...documentPages.map((page) => outputFile(page.path)),
@@ -59,10 +68,10 @@ describe("site structure", () => {
   });
 
   for (const file of htmlFiles) {
-    test(`${file} is a plain English page with no trackers or external resources`, () => {
+    test(`${file} is a plain page in its language with no trackers or external resources`, () => {
       const html = readBuilt(file);
       assert.ok(html.startsWith("<!doctype html>\n"), "doctype first");
-      assert.equal(htmlLang(html), "en");
+      assert.equal(htmlLang(html), PAGE_LANGS[file] ?? "en");
       assert.ok(html.includes('<meta charset="utf-8">'), "charset");
       assert.ok(html.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), "viewport");
       assert.equal(metaContent(html, "color-scheme"), "light dark");
@@ -104,6 +113,9 @@ describe("site structure", () => {
           ].includes(url)) ||
           (page.path.startsWith("/tricktic-crm/") && [
             "https://legal.tricktic.com/tricktic-crm/privacy",
+          ].includes(url)) ||
+          (page.path.startsWith("/oopsgothired/") && [
+            "https://legal.tricktic.com/oopsgothired/privacy",
           ].includes(url));
         assert.ok(allowed, `unexpected URL in an attribute: ${url}`);
       }
@@ -125,10 +137,12 @@ describe("site structure", () => {
       "/tricktic-ade/privacy",
       "/tricktic-studio/privacy",
       "/tricktic-crm/privacy",
+      "/oopsgothired/privacy",
       "/tricktic-dictate/terms",
       "/tricktic-ade/terms",
       "/tricktic-studio/terms",
       "/tricktic-crm/terms",
+      "/oopsgothired/terms",
       "/tricktic-dictate/security",
     ]);
   });

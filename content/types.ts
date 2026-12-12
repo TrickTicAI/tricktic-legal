@@ -43,6 +43,27 @@ export type LegalDocument = {
   /** Blocks shown before the first section heading. */
   intro: LegalBlock[];
   sections: LegalSection[];
+  /**
+   * Language of this text, as an HTML `lang` value. Absent means "en", the
+   * language of every page that predates it.
+   */
+  lang?: string;
+  /**
+   * The same document in further languages, shown on the same page after this
+   * text, in order, each in its own `lang`-tagged article. Absent means a
+   * single-language page, rendered exactly as before.
+   */
+  translations?: LegalTranslation[];
+};
+
+/** One more language version of a document; see `LegalDocument.translations`. */
+export type LegalTranslation = {
+  /** HTML `lang` value, e.g. "en". */
+  lang: string;
+  title: string;
+  lastUpdated: string;
+  intro: LegalBlock[];
+  sections: LegalSection[];
 };
 
 /**

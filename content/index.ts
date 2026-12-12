@@ -7,6 +7,7 @@ import { trickticTimerPrivacyPolicy } from "./tricktic-timer.ts";
 import { trickticAdePrivacyPolicy, trickticAdeTermsOfUse } from "./tricktic-ade.ts";
 import { trickticStudioPrivacyPolicy, trickticStudioTermsOfUse } from "./tricktic-studio.ts";
 import { trickticCrmPrivacyPolicy, trickticCrmTermsOfUse } from "./tricktic-crm.ts";
+import { oopsGotHiredPrivacyPolicy, oopsGotHiredTermsOfService } from "./oopsgothired.ts";
 import type { AppDocument, AppPrivacyPolicy } from "./types";
 
 export type {
@@ -15,6 +16,7 @@ export type {
   LegalBlock,
   LegalDocument,
   LegalSection,
+  LegalTranslation,
 } from "./types";
 export { tiktokPrivacyPolicy, tiktokTermsOfService } from "./tiktok.ts";
 
@@ -35,6 +37,7 @@ export const appPrivacyPolicies: readonly AppPrivacyPolicy[] = [
   trickticAdePrivacyPolicy,
   trickticStudioPrivacyPolicy,
   trickticCrmPrivacyPolicy,
+  oopsGotHiredPrivacyPolicy,
 ];
 
 // Terms of use at /<slug>/terms and security policies at /<slug>/security.
@@ -45,6 +48,7 @@ export const appTermsOfUse: readonly AppDocument[] = [
   trickticAdeTermsOfUse,
   trickticStudioTermsOfUse,
   trickticCrmTermsOfUse,
+  oopsGotHiredTermsOfService,
 ];
 export const appSecurityPolicies: readonly AppDocument[] = [
   trickticDictateSecurityPolicy,
