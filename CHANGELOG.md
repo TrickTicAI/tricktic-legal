@@ -18,14 +18,17 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - OopsGotHired privacy notice (DJOB-19, DJob PR #65; draft for Daniel's
   review): a new part describes the server-side Meta sign-up event. After a
   tap from a Meta ad (`fbclid`), from the cookie-free `join.oopsgothired.com`
-  page or from `jobs.tricktic.com/start`, the server keeps the click id (fbc),
-  IP address, user agent and page address, and on a real sign-up sends Meta
-  one Conversions API `CompleteRegistration` event, on legitimate interest;
-  the values are deleted once Meta accepts it, else after 30 days from the
-  click or 7 days from the sign-up. The consent-based Pixel part now names the
-  `jobs.tricktic.com/start` page it covers; the legal-basis list, the Meta
-  recipient line, the campaign-counting part and retention follow. Effective
-  2026-12-14 (real behaviour change).
+  page or from `oopsgothired.com/start`, the server
+  (`oopsgothired.com/start/whatsapp`) keeps the click id (fbc), IP address,
+  user agent and page address, and on a real sign-up sends Meta one
+  Conversions API `CompleteRegistration` event, on legitimate interest; the
+  values are deleted once Meta accepts it, else after 30 days from the click
+  or 7 days from the sign-up, at the next tap or bot conversation after that.
+  The consent-based Pixel part and the cookie table now name the
+  `oopsgothired.com/start` page they cover, and the table says the join page
+  sets no cookies; the legal-basis list, the Meta recipient line, the
+  campaign-counting part and retention follow. Effective 2026-12-14 (real
+  behaviour change).
 
 ## [1.7.0] - 2026-12-12
 
