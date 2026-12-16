@@ -11,6 +11,18 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.7.2] - 2026-12-17
+
+### Changed
+
+- OopsGotHired privacy notice (DJOB-71, DJob PR #131): the "How long" part
+  says that after an account is deleted we keep a one-way code made from the
+  WhatsApp number and the Google or Apple sign-in, with the trial's start and
+  the applications it used, for two years, only to continue the free trial
+  if the person signs up again (wording approved by Daniel 2026-12-16). The
+  legal-basis list names legitimate interest for it (proposed, awaiting
+  Daniel's approval). Effective 2026-12-17 (real behaviour change).
+
 ## [1.7.1] - 2026-12-14
 
 ### Changed

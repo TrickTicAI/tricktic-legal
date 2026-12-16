@@ -25,7 +25,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   appName: "OopsGotHired",
   lang: "pl",
   title: "Polityka prywatności OopsGotHired",
-  lastUpdated: "Ostatnia aktualizacja: 14 grudnia 2026 r.",
+  lastUpdated: "Ostatnia aktualizacja: 17 grudnia 2026 r.",
   description:
     "Jak OopsGotHired przetwarza dane osobowe. How OopsGotHired processes personal data.",
   intro: [
@@ -63,6 +63,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Pomiar reklam przez Meta za pomocą Piksela Meta i plików cookie na stronie oopsgothired.com/start prowadzimy wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO).",
         "Zdarzenie rejestracji, które nasz serwer przekazuje Meta, gdy zapiszesz się po kliknięciu w reklamę, wysyłamy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie, które reklamy przyprowadzają osoby faktycznie zapisujące się do usługi, oraz umożliwienie Meta optymalizowania wyświetlania naszych reklam pod kątem zapisów (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw.",
         "Własne liczenie skuteczności naszych kampanii prowadzimy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie efektów własnych reklam (art. 6 ust. 1 lit. f RODO).",
+        "Jednokierunkowy kod opisany w części „Jak długo”, dzięki któremu każda osoba korzysta z bezpłatnego okresu próbnego tylko raz, przechowujemy w naszym prawnie uzasadnionym interesie, jakim jest ochrona usługi przed nadużywaniem okresu próbnego (art. 6 ust. 1 lit. f RODO).",
       ] },
       { type: "paragraph", text: "Dopasowanie ofert i przygotowanie CV są zautomatyzowane, ale to tylko propozycje: to Ty decydujesz, czy i na co aplikujesz. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują skutki prawne lub w podobny sposób istotnie na Ciebie wpływają." },
     ] },
@@ -124,6 +125,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Logi bezpieczeństwa przechowujemy tylko tak długo, jak to potrzebne do ochrony usługi.",
         "Twój wybór dotyczący zgody na pomiar reklam zostaje w pamięci przeglądarki, dopóki go nie zmienisz albo nie wyczyścisz danych strony.",
       ] },
+      { type: "paragraph", text: "Gdy usuniesz konto, usuwamy Twoje dane. Aby każda osoba mogła skorzystać z bezpłatnego okresu próbnego tylko raz, przechowujemy jednokierunkowy kod utworzony z Twojego numeru WhatsApp oraz logowania Google lub Apple, razem z datą rozpoczęcia okresu próbnego i liczbą wykorzystanych w nim aplikacji. Z kodu nie da się odtworzyć Twojego numeru ani konta. Przechowujemy go przez dwa lata i używamy wyłącznie po to, by kontynuować Twój okres próbny, jeśli założysz konto ponownie." },
     ] },
     { heading: "Twoje prawa", blocks: [
       { type: "paragraph", text: "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie. Zgodę możesz wycofać w każdej chwili." },
@@ -141,7 +143,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   translations: [{
     lang: "en",
     title: "OopsGotHired Privacy Notice",
-    lastUpdated: "Last updated: December 14, 2026",
+    lastUpdated: "Last updated: December 17, 2026",
     intro: [
       { type: "paragraph", text: "This notice explains how we process your personal data when you use OopsGotHired: a job assistant on WhatsApp, a web app and a Chrome browser extension, and when you visit the pages our ads lead to." },
       { type: "paragraph", text: "This is the English version of the Polish text above, with the same content." },
@@ -177,6 +179,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Advertising measurement by Meta with the Meta Pixel and cookies on the oopsgothired.com/start page happens only with your consent (Art. 6(1)(a)).",
           "The one sign-up event our server sends Meta when you sign up after clicking an ad is sent in our legitimate interest in measuring which ads bring people who actually sign up for the service, and in letting Meta optimise the delivery of our ads for sign-ups (Art. 6(1)(f)). You can object.",
           "Counting the results of our own campaigns is in our legitimate interest in measuring our own advertising (Art. 6(1)(f)).",
+          "The one-way code described under “How long”, which makes sure each person gets the free trial once, is kept in our legitimate interest in protecting the service from repeated use of the free trial (Art. 6(1)(f)).",
         ] },
         { type: "paragraph", text: "Job matching and CV tailoring are automated, but they are only suggestions: you decide whether and where to apply. We make no decisions about you based solely on automated processing that have legal or similarly significant effects on you." },
       ] },
@@ -238,6 +241,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Security logs are kept only as long as needed to protect the service.",
           "Your ad-measurement consent choice stays in your browser's storage until you change it or clear the site's data.",
         ] },
+        { type: "paragraph", text: "When you delete your account, we delete your data. To make sure each person gets the free trial once, we keep a one-way code made from your WhatsApp number and your Google or Apple sign-in, together with when your trial started and how many applications it used. The code cannot be turned back into your number or account. We keep it for two years and use it only to continue your trial if you sign up again." },
       ] },
       { heading: "Your rights", blocks: [
         { type: "paragraph", text: "You can access, correct, delete, restrict or port your data, and object to processing based on our legitimate interest. You can withdraw consent at any time." },
