@@ -9,7 +9,9 @@ import type { AppDocument } from "./types";
 // The privacy notice extends the in-app notice the WhatsApp bot links to (DJob
 // repository, apps/web/src/app/privacy/notice.ts, whose wording it keeps) with
 // the web app, the Chrome extension, the landing page's consent-based Meta
-// advertising measurement and the first-party campaign attribution. The terms
+// advertising measurement, the server-side Meta sign-up event after an ad click
+// (DJob PR #65, docs/architecture/24-ad-funnel.md "R-5") and the first-party
+// campaign attribution. The terms
 // are the regulamin the Act on providing services by electronic means
 // (ustawa o świadczeniu usług drogą elektroniczną) requires. Facts come from
 // the DJob side of DJOB-19; nothing here describes processing DJob does not do.
@@ -23,11 +25,11 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   appName: "OopsGotHired",
   lang: "pl",
   title: "Polityka prywatności OopsGotHired",
-  lastUpdated: "Ostatnia aktualizacja: 12 grudnia 2026 r.",
+  lastUpdated: "Ostatnia aktualizacja: 14 grudnia 2026 r.",
   description:
     "Jak OopsGotHired przetwarza dane osobowe. How OopsGotHired processes personal data.",
   intro: [
-    { type: "paragraph", text: "Ta informacja wyjaśnia, jak przetwarzamy Twoje dane osobowe, gdy korzystasz z OopsGotHired: asystenta pracy na WhatsAppie, aplikacji internetowej i rozszerzenia przeglądarki Chrome, a także gdy odwiedzasz stronę, na którą prowadzą nasze reklamy." },
+    { type: "paragraph", text: "Ta informacja wyjaśnia, jak przetwarzamy Twoje dane osobowe, gdy korzystasz z OopsGotHired: asystenta pracy na WhatsAppie, aplikacji internetowej i rozszerzenia przeglądarki Chrome, a także gdy odwiedzasz strony, na które prowadzą nasze reklamy." },
     { type: "paragraph", text: "Poniżej znajduje się wersja angielska o tej samej treści." },
   ],
   sections: [
@@ -51,20 +53,21 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Dane logowania do aplikacji internetowej: logujesz się kontem Google, a sesję utrzymują niezbędne pliki cookie.",
         "Token API rozszerzenia przeglądarki, który łączy rozszerzenie z Twoim kontem.",
         "Logi bezpieczeństwa.",
-        "Jeśli trafiasz do nas z reklamy: dane opisane niżej w częściach „Reklamy na Facebooku i Instagramie” i „Liczenie skuteczności naszych kampanii”.",
+        "Jeśli trafiasz do nas z reklamy: dane opisane niżej w częściach „Reklamy na Facebooku i Instagramie: strona oopsgothired.com/start”, „Zapis po kliknięciu w reklamę: zdarzenie wysyłane przez nasz serwer” i „Liczenie skuteczności naszych kampanii”.",
       ] },
     ] },
     { heading: "Po co i na jakiej podstawie", blocks: [
       { type: "list", items: [
         "Aby dopasowywać oferty pracy, przygotowywać CV pod konkretne ogłoszenia, wysyłać aplikacje na Twoje polecenie, obsługiwać Twój adres do aplikacji, logowanie do aplikacji internetowej i rozszerzenie: to wykonanie usługi, o którą prosisz (art. 6 ust. 1 lit. b RODO).",
         "Logi bezpieczeństwa przechowujemy w naszym prawnie uzasadnionym interesie, jakim jest ochrona usługi i kont przed nadużyciami (art. 6 ust. 1 lit. f RODO).",
-        "Pomiar reklam przez Meta prowadzimy wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO).",
+        "Pomiar reklam przez Meta za pomocą Piksela Meta i plików cookie na stronie oopsgothired.com/start prowadzimy wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO).",
+        "Zdarzenie rejestracji, które nasz serwer przekazuje Meta, gdy zapiszesz się po kliknięciu w reklamę, wysyłamy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie, które reklamy przyprowadzają osoby faktycznie zapisujące się do usługi, oraz umożliwienie Meta optymalizowania wyświetlania naszych reklam pod kątem zapisów (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw.",
         "Własne liczenie skuteczności naszych kampanii prowadzimy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie efektów własnych reklam (art. 6 ust. 1 lit. f RODO).",
       ] },
       { type: "paragraph", text: "Dopasowanie ofert i przygotowanie CV są zautomatyzowane, ale to tylko propozycje: to Ty decydujesz, czy i na co aplikujesz. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują skutki prawne lub w podobny sposób istotnie na Ciebie wpływają." },
     ] },
-    { heading: "Reklamy na Facebooku i Instagramie", blocks: [
-      { type: "paragraph", text: "Z reklam OopsGotHired na Facebooku i Instagramie trafiasz na naszą stronę docelową. Zanim cokolwiek zostanie zapisane na Twoim urządzeniu, baner pyta Cię o zgodę. Tylko jeśli się zgodzisz:" },
+    { heading: "Reklamy na Facebooku i Instagramie: strona oopsgothired.com/start", blocks: [
+      { type: "paragraph", text: "Część reklam OopsGotHired na Facebooku i Instagramie prowadzi na naszą stronę docelową oopsgothired.com/start. Ta część dotyczy tylko tej strony. Zanim cokolwiek zostanie zapisane na Twoim urządzeniu, baner pyta Cię o zgodę. Tylko jeśli się zgodzisz:" },
       { type: "list", items: [
         "ładuje się Piksel Meta, który zapisuje pliki cookie _fbp oraz _fbc (ten drugi tylko wtedy, gdy trafiasz do nas przez kliknięcie w reklamę);",
         "Piksel Meta wysyła do Meta zdarzenie „Lead”, a nasz serwer wysyła to samo zdarzenie do Meta przez Conversions API, razem z Twoim adresem IP, informacją o przeglądarce (user agent), wartościami _fbp i _fbc, identyfikatorem zdarzenia i adresem strony.",
@@ -74,19 +77,30 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
       { type: "paragraph", text: "Zgodę możesz w każdej chwili wycofać przez link „Ustawienia cookies” na stronie docelowej. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem. Pliki cookie już zapisane możesz też usunąć w ustawieniach przeglądarki." },
       { type: "paragraph", text: "Twój wybór zapisujemy w pamięci Twojej przeglądarki (localStorage, klucz djob.ad-consent.v1), żeby nie pytać Cię przy każdej wizycie. Zostaje tam, dopóki go nie zmienisz przez link „Ustawienia cookies” albo nie wyczyścisz danych strony w przeglądarce. Według informacji Meta pliki cookie _fbp i _fbc są przechowywane do około 90 dni." },
       { type: "paragraph", text: "Za zebranie tych danych na naszej stronie i ich przekazanie Meta odpowiadamy wspólnie z Meta Platforms Ireland Limited. To, co Meta robi z nimi dalej na własne potrzeby, Meta robi jako odrębny administrator, na zasadach opisanych w polityce prywatności Meta. Swoje prawa w tym zakresie możesz wykonywać wobec nas i wobec Meta." },
+      { type: "paragraph", text: "Jeśli w banerze odmówisz, nie wysyłamy Meta żadnych informacji ani o Twojej wizycie, ani o późniejszej rejestracji. Jeśli nie dokonasz wyboru, a trafiasz na tę stronę przez kliknięcie w reklamę i potem zapiszesz się do usługi, nasz serwer wysyła Meta jedno zdarzenie rejestracji opisane w następnej części." },
+    ] },
+    { heading: "Zapis po kliknięciu w reklamę: zdarzenie wysyłane przez nasz serwer", blocks: [
+      { type: "paragraph", text: "Inne reklamy OopsGotHired prowadzą na stronę join.oopsgothired.com. Ta strona nie zapisuje plików cookie, nie używa pamięci przeglądarki do śledzenia i nie ładuje Piksela Meta ani skryptów reklamowych. Nasz dostawca sieci, Cloudflare, liczy na niej odwiedziny bez plików cookie i bez stałego identyfikatora przeglądarki (Cloudflare Web Analytics). Jej przycisk prowadzi na nasz serwer (oopsgothired.com/start/whatsapp) i przekazuje mu parametry kampanii z adresu strony (utm_*), a jeśli trafiasz przez kliknięcie w reklamę na Facebooku lub Instagramie, także identyfikator kliknięcia (fbclid), który Meta dodaje do adresu." },
+      { type: "paragraph", text: "Jeśli adres zawiera identyfikator kliknięcia, nasz serwer zapisuje razem z tym przejściem: identyfikator kliknięcia w formacie Meta (fbc), Twój adres IP, informację o przeglądarce (user agent) i adres strony docelowej (przy przejściu ze strony join.oopsgothired.com zapisujemy ogólny adres oopsgothired.com/start). Dotyczy to każdego przejścia z identyfikatorem kliknięcia, także ze strony oopsgothired.com/start." },
+      { type: "paragraph", text: "Jeśli potem rzeczywiście zapiszesz się do usługi, czyli wyślesz botowi na WhatsAppie wiadomość z kodem, nasz serwer wysyła Meta przez Conversions API jedno zdarzenie „CompleteRegistration”, zawierające: identyfikator kliknięcia (fbc), adres IP, informację o przeglądarce (user agent), czas zdarzenia, identyfikator zdarzenia i adres strony. Nie zawiera ono Twojego numeru telefonu, imienia i nazwiska, adresu e-mail, CV ani żadnych zahaszowanych identyfikatorów." },
+      { type: "paragraph", text: "Tego zdarzenia nie wysyłamy, jeśli nie trafiasz do nas przez kliknięcie w reklamę albo jeśli przed wysłaniem usuniesz kod z wiadomości na WhatsAppie." },
+      { type: "paragraph", text: "Robimy to, aby mierzyć, które reklamy przyprowadzają osoby faktycznie zapisujące się do usługi, i aby Meta mogła optymalizować wyświetlanie naszych reklam pod kątem zapisów. Podstawą jest nasz prawnie uzasadniony interes, jakim jest mierzenie skuteczności i optymalizacja własnych reklam (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw wobec tego przetwarzania, pisząc na adres contact@tricktic.com." },
+      { type: "paragraph", text: "Zapisane u nas wartości (fbc, adres IP, user agent i adres strony) usuwamy, gdy tylko Meta przyjmie zdarzenie. Jeśli do tego nie dojdzie, usuwamy je, gdy od kliknięcia minie 30 dni albo od zapisu minie 7 dni, zależnie od tego, co nastąpi wcześniej. Usuwanie odbywa się automatycznie, gdy po upływie tego terminu ktokolwiek po raz pierwszy stuknie przycisk WhatsAppa na naszych stronach docelowych albo rozpocznie rozmowę z botem, więc dane mogą zostać u nas nieco dłużej niż sam termin. Po wysłaniu zachowujemy tylko informację, kiedy Meta przyjęła zdarzenie." },
+      { type: "paragraph", text: "Za zebranie tych danych i ich przekazanie Meta odpowiadamy wspólnie z Meta Platforms Ireland Limited. To, co Meta robi z nimi dalej na własne potrzeby, Meta robi jako odrębny administrator, na zasadach opisanych w polityce prywatności Meta. Swoje prawa w tym zakresie możesz wykonywać wobec nas i wobec Meta." },
     ] },
     { heading: "Liczenie skuteczności naszych kampanii", blocks: [
-      { type: "paragraph", text: "Gdy na stronie docelowej stukniesz przycisk, który otwiera WhatsAppa, zapisujemy u siebie parametry kampanii z adresu strony (utm_source, utm_medium, utm_campaign, utm_content, utm_term), informację, czy zgoda na pomiar reklam została udzielona, oraz losowy krótki kod. Kod jest wpisany w wiadomość, którą WhatsApp przygotuje do wysłania; możesz go usunąć przed wysłaniem." },
-      { type: "paragraph", text: "Jeśli wyślesz wiadomość z kodem, kod łączy Twoje konto z tą kampanią. Dzięki temu liczymy łącznie dla każdej kampanii, ile osób się zapisało, wysłało CV i złożyło pierwszą aplikację. Te dane zostają u nas: nie przekazujemy ich Meta ani nikomu innemu." },
+      { type: "paragraph", text: "Gdy na jednej z naszych stron docelowych (oopsgothired.com/start albo join.oopsgothired.com) stukniesz przycisk, który otwiera WhatsAppa, zapisujemy u siebie parametry kampanii z adresu strony (utm_source, utm_medium, utm_campaign, utm_content, utm_term), informację, czy zgoda na pomiar reklam została udzielona, oraz losowy krótki kod. Kod jest wpisany w wiadomość, którą WhatsApp przygotuje do wysłania; możesz go usunąć przed wysłaniem." },
+      { type: "paragraph", text: "Jeśli wyślesz wiadomość z kodem, kod łączy Twoje konto z tą kampanią. Dzięki temu liczymy łącznie dla każdej kampanii, ile osób się zapisało, wysłało CV i złożyło pierwszą aplikację. Powiązanie Twojego konta z kampanią i te zbiorcze liczby zostają u nas: nie przekazujemy ich Meta ani nikomu innemu. Meta otrzymuje tylko zdarzenia opisane w dwóch poprzednich częściach; adres strony, który się w nich znajduje, może zawierać parametry kampanii." },
       { type: "paragraph", text: "Podstawą jest nasz prawnie uzasadniony interes, jakim jest mierzenie efektów własnych reklam (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw, pisząc do nas. Dane te usuwamy razem z kontem. Kody, z których nikt nie skorzystał, zostają tylko jako anonimowe liczby." },
     ] },
     { heading: "Pliki cookie i pamięć przeglądarki", blocks: [
       { type: "table", head: ["Nazwa", "Kto i po co", "Jak długo", "Zgoda"], rows: [
         ["Pliki cookie sesji aplikacji internetowej", "OopsGotHired: utrzymanie zalogowania", "Na czas sesji logowania", "Niepotrzebna: są niezbędne"],
-        ["djob.ad-consent.v1 (pamięć przeglądarki, nie plik cookie)", "OopsGotHired: zapamiętanie Twojego wyboru na stronie docelowej", "Do zmiany wyboru lub wyczyszczenia danych strony", "Niepotrzebna: jest niezbędny"],
-        ["_fbp", "Piksel Meta: pomiar reklam", "Około 90 dni", "Tylko za zgodą"],
-        ["_fbc", "Piksel Meta: pomiar reklam, gdy trafiasz przez kliknięcie w reklamę", "Około 90 dni", "Tylko za zgodą"],
+        ["djob.ad-consent.v1 (pamięć przeglądarki, nie plik cookie)", "OopsGotHired: zapamiętanie Twojego wyboru na stronie oopsgothired.com/start", "Do zmiany wyboru lub wyczyszczenia danych strony", "Niepotrzebna: jest niezbędny"],
+        ["_fbp", "Piksel Meta na stronie oopsgothired.com/start: pomiar reklam", "Około 90 dni", "Tylko za zgodą"],
+        ["_fbc", "Piksel Meta na stronie oopsgothired.com/start: pomiar reklam, gdy trafiasz przez kliknięcie w reklamę", "Około 90 dni", "Tylko za zgodą"],
       ] },
+      { type: "paragraph", text: "Strona join.oopsgothired.com nie zapisuje plików cookie i nie zapisuje w pamięci przeglądarki niczego, co służy do śledzenia." },
     ] },
     { heading: "Komu przekazujemy dane", blocks: [
       { type: "paragraph", text: "Pracodawcom i serwisom rekrutacyjnym, do których aplikujesz, wyłącznie na Twoje polecenie. Dane, które od nas otrzymają, przetwarzają na własnych zasadach." },
@@ -98,7 +112,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Cloudflare (Email Routing, Workers i magazyn R2): odbiera i przechowuje e-maile przychodzące na Twój adres do aplikacji.",
         "Amazon Web Services (Amazon SES): wysyła Twoje odpowiedzi do rekruterów i kopie e-maili na Twój prywatny adres.",
       ] },
-      { type: "paragraph", text: "Meta otrzymuje dane z naszej strony docelowej tylko za Twoją zgodą, jak opisano wyżej." },
+      { type: "paragraph", text: "Meta otrzymuje dane z naszych stron docelowych tylko w dwóch przypadkach opisanych wyżej: za Twoją zgodą na stronie oopsgothired.com/start oraz jako jedno zdarzenie rejestracji wysyłane przez nasz serwer, gdy zapiszesz się po kliknięciu w reklamę." },
       { type: "paragraph", text: "Część z tych podmiotów może przetwarzać dane poza Europejskim Obszarem Gospodarczym. W takim przypadku dane są przekazywane na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską, tam gdzie mają zastosowanie. Informacje o tych zabezpieczeniach możesz uzyskać, pisząc do nas." },
     ] },
     { heading: "Jak długo", blocks: [
@@ -106,6 +120,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Dane konta, CV, preferencje, historię aplikacji, dane adresu do aplikacji i zapisane e-maile przechowujemy do czasu usunięcia konta.",
         "Dane nieaktywnych użytkowników usuwamy po 12 miesiącach bez kontaktu.",
         "Dane o kampanii, z której do nas trafiasz, usuwamy razem z kontem.",
+        "Identyfikator kliknięcia w reklamę (fbc), adres IP, user agent i adres strony zapisane na potrzeby zdarzenia rejestracji usuwamy, gdy Meta przyjmie zdarzenie, a jeśli do tego nie dojdzie, po 30 dniach od kliknięcia albo 7 dniach od zapisu (zależnie od tego, co nastąpi wcześniej), przy pierwszym stuknięciu przycisku WhatsAppa na naszych stronach docelowych albo rozpoczęciu rozmowy z botem przez kogokolwiek po tym terminie.",
         "Logi bezpieczeństwa przechowujemy tylko tak długo, jak to potrzebne do ochrony usługi.",
         "Twój wybór dotyczący zgody na pomiar reklam zostaje w pamięci przeglądarki, dopóki go nie zmienisz albo nie wyczyścisz danych strony.",
       ] },
@@ -126,9 +141,9 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   translations: [{
     lang: "en",
     title: "OopsGotHired Privacy Notice",
-    lastUpdated: "Last updated: December 12, 2026",
+    lastUpdated: "Last updated: December 14, 2026",
     intro: [
-      { type: "paragraph", text: "This notice explains how we process your personal data when you use OopsGotHired: a job assistant on WhatsApp, a web app and a Chrome browser extension, and when you visit the page our ads lead to." },
+      { type: "paragraph", text: "This notice explains how we process your personal data when you use OopsGotHired: a job assistant on WhatsApp, a web app and a Chrome browser extension, and when you visit the pages our ads lead to." },
       { type: "paragraph", text: "This is the English version of the Polish text above, with the same content." },
     ],
     sections: [
@@ -152,20 +167,21 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Web app sign-in: you sign in with your Google account, and strictly necessary cookies keep you signed in.",
           "The browser extension's API token, which links the extension to your account.",
           "Security logs.",
-          "If you come to us from an ad: the data described below under “Ads on Facebook and Instagram” and “Counting our own campaigns”.",
+          "If you come to us from an ad: the data described below under “Ads on Facebook and Instagram: the oopsgothired.com/start page”, “Signing up after an ad click: an event sent by our server” and “Counting our own campaigns”.",
         ] },
       ] },
       { heading: "Why, and on what legal basis", blocks: [
         { type: "list", items: [
           "To match jobs, tailor your CV to specific ads, send applications when you ask us to, and run your application address, web app sign-in and the extension: performing the service you request (GDPR Art. 6(1)(b)).",
           "Security logs are kept in our legitimate interest in protecting the service and accounts from abuse (Art. 6(1)(f)).",
-          "Advertising measurement by Meta happens only with your consent (Art. 6(1)(a)).",
+          "Advertising measurement by Meta with the Meta Pixel and cookies on the oopsgothired.com/start page happens only with your consent (Art. 6(1)(a)).",
+          "The one sign-up event our server sends Meta when you sign up after clicking an ad is sent in our legitimate interest in measuring which ads bring people who actually sign up for the service, and in letting Meta optimise the delivery of our ads for sign-ups (Art. 6(1)(f)). You can object.",
           "Counting the results of our own campaigns is in our legitimate interest in measuring our own advertising (Art. 6(1)(f)).",
         ] },
         { type: "paragraph", text: "Job matching and CV tailoring are automated, but they are only suggestions: you decide whether and where to apply. We make no decisions about you based solely on automated processing that have legal or similarly significant effects on you." },
       ] },
-      { heading: "Ads on Facebook and Instagram", blocks: [
-        { type: "paragraph", text: "OopsGotHired ads on Facebook and Instagram lead to our landing page. Before anything is stored on your device, a banner asks for your consent. Only if you accept:" },
+      { heading: "Ads on Facebook and Instagram: the oopsgothired.com/start page", blocks: [
+        { type: "paragraph", text: "Some OopsGotHired ads on Facebook and Instagram lead to our landing page oopsgothired.com/start. This part applies only to that page. Before anything is stored on your device, a banner asks for your consent. Only if you accept:" },
         { type: "list", items: [
           "the Meta Pixel loads and sets the cookies _fbp and _fbc (the latter only when you arrive by clicking an ad);",
           "the Meta Pixel sends Meta a “Lead” event, and our server sends Meta the same event through the Conversions API, with your IP address, your browser's user agent, the _fbp and _fbc values, an event ID and the page address.",
@@ -175,19 +191,30 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         { type: "paragraph", text: "You can withdraw consent at any time through the “Cookie settings” link on the landing page. Withdrawing does not affect processing that took place before. You can also delete cookies already set in your browser settings." },
         { type: "paragraph", text: "We store your choice in your browser's storage (localStorage, key djob.ad-consent.v1), so we do not ask on every visit. It stays there until you change it through the “Cookie settings” link or clear the site's data in your browser. According to Meta, the _fbp and _fbc cookies are kept for about 90 days." },
         { type: "paragraph", text: "We are responsible, jointly with Meta Platforms Ireland Limited, for collecting this data on our page and transmitting it to Meta. What Meta then does with it for its own purposes, it does as a separate controller, under Meta's privacy policy. You can exercise your rights about this against us and against Meta." },
+        { type: "paragraph", text: "If you refuse in the banner, we send Meta nothing about your visit or your later sign-up. If you make no choice, arrive on this page by clicking an ad and then sign up for the service, our server sends Meta the one sign-up event described in the next part." },
+      ] },
+      { heading: "Signing up after an ad click: an event sent by our server", blocks: [
+        { type: "paragraph", text: "Other OopsGotHired ads lead to the page join.oopsgothired.com. That page sets no cookies, uses no browser storage for tracking, and loads no Meta Pixel or advertising script. Our network provider, Cloudflare, counts visits to it without cookies and without a persistent browser identifier (Cloudflare Web Analytics). Its button leads to our server (oopsgothired.com/start/whatsapp) and passes on the campaign parameters from the page address (utm_*) and, if you arrive by clicking an ad on Facebook or Instagram, the click identifier (fbclid) that Meta adds to the address." },
+        { type: "paragraph", text: "If the address contains a click identifier, our server stores with that visit: the click identifier in Meta's format (fbc), your IP address, your browser's user agent and the landing page address (for a visit from join.oopsgothired.com we store the general address oopsgothired.com/start). This applies to every visit with a click identifier, including from the oopsgothired.com/start page." },
+        { type: "paragraph", text: "If you then actually sign up for the service, by sending the bot the WhatsApp message with the code, our server sends Meta one “CompleteRegistration” event through the Conversions API, containing: the click identifier (fbc), the IP address, the user agent, the event time, an event ID and the page address. It does not contain your phone number, name, email address, CV or any hashed identifiers." },
+        { type: "paragraph", text: "This event is not sent if you do not arrive by clicking an ad, or if you remove the code from the WhatsApp message before sending it." },
+        { type: "paragraph", text: "We do this to measure which ads bring people who actually sign up for the service, and to let Meta optimise the delivery of our ads for sign-ups. The legal basis is our legitimate interest in measuring and optimising our own advertising (GDPR Art. 6(1)(f)). You can object to this processing by writing to contact@tricktic.com." },
+        { type: "paragraph", text: "We delete the stored values (fbc, IP address, user agent and page address) as soon as Meta accepts the event. If that does not happen, we delete them once 30 days have passed since the click or 7 days since the sign-up, whichever comes first. Deletion runs automatically the first time, after that deadline, that anyone taps a WhatsApp button on our landing pages or starts a conversation with the bot, so the data may stay with us a little longer than the deadline itself. After sending, we keep only the time Meta accepted the event." },
+        { type: "paragraph", text: "We are responsible, jointly with Meta Platforms Ireland Limited, for collecting this data and transmitting it to Meta. What Meta then does with it for its own purposes, it does as a separate controller, under Meta's privacy policy. You can exercise your rights about this against us and against Meta." },
       ] },
       { heading: "Counting our own campaigns", blocks: [
-        { type: "paragraph", text: "When you tap a button that opens WhatsApp on the landing page, we store on our side the campaign parameters from the page address (utm_source, utm_medium, utm_campaign, utm_content, utm_term), whether you consented to ad measurement, and a random short code. The code is filled into the message WhatsApp prepares for you to send; you can remove it before sending." },
-        { type: "paragraph", text: "If you send the message with the code, the code links your account to that campaign. This lets us count, in total for each campaign, how many people signed up, sent a CV and made a first application. This data stays with us: we do not pass it to Meta or anyone else." },
+        { type: "paragraph", text: "When you tap a button that opens WhatsApp on one of our landing pages (oopsgothired.com/start or join.oopsgothired.com), we store on our side the campaign parameters from the page address (utm_source, utm_medium, utm_campaign, utm_content, utm_term), whether you consented to ad measurement, and a random short code. The code is filled into the message WhatsApp prepares for you to send; you can remove it before sending." },
+        { type: "paragraph", text: "If you send the message with the code, the code links your account to that campaign. This lets us count, in total for each campaign, how many people signed up, sent a CV and made a first application. The link between your account and the campaign, and these totals, stay with us: we do not pass them to Meta or anyone else. Meta receives only the events described in the two previous parts; the page address they contain may include the campaign parameters." },
         { type: "paragraph", text: "The legal basis is our legitimate interest in measuring our own advertising (GDPR Art. 6(1)(f)). You can object by writing to us. We delete this data together with your account. Codes that nobody used are kept only as anonymous counts." },
       ] },
       { heading: "Cookies and browser storage", blocks: [
         { type: "table", head: ["Name", "Who and why", "How long", "Consent"], rows: [
           ["Web app session cookies", "OopsGotHired: keeping you signed in", "For the sign-in session", "Not needed: strictly necessary"],
-          ["djob.ad-consent.v1 (browser storage, not a cookie)", "OopsGotHired: remembering your choice on the landing page", "Until you change your choice or clear the site's data", "Not needed: strictly necessary"],
-          ["_fbp", "Meta Pixel: ad measurement", "About 90 days", "Only with consent"],
-          ["_fbc", "Meta Pixel: ad measurement, when you arrive by clicking an ad", "About 90 days", "Only with consent"],
+          ["djob.ad-consent.v1 (browser storage, not a cookie)", "OopsGotHired: remembering your choice on the oopsgothired.com/start page", "Until you change your choice or clear the site's data", "Not needed: strictly necessary"],
+          ["_fbp", "Meta Pixel on the oopsgothired.com/start page: ad measurement", "About 90 days", "Only with consent"],
+          ["_fbc", "Meta Pixel on the oopsgothired.com/start page: ad measurement, when you arrive by clicking an ad", "About 90 days", "Only with consent"],
         ] },
+        { type: "paragraph", text: "The join.oopsgothired.com page sets no cookies and stores nothing in browser storage for tracking." },
       ] },
       { heading: "Who receives it", blocks: [
         { type: "paragraph", text: "Employers and recruitment sites you apply to, only when you ask. They process the data they receive under their own rules." },
@@ -199,7 +226,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Cloudflare (Email Routing, Workers and R2 storage): receives and stores email sent to your application address.",
           "Amazon Web Services (Amazon SES): sends your replies to recruiters and copies of emails to your personal address.",
         ] },
-        { type: "paragraph", text: "Meta receives data from our landing page only with your consent, as described above." },
+        { type: "paragraph", text: "Meta receives data from our landing pages only in the two cases described above: with your consent on the oopsgothired.com/start page, and as the one sign-up event our server sends when you sign up after clicking an ad." },
         { type: "paragraph", text: "Some of them may process data outside the European Economic Area. Where they do, the transfer relies on standard contractual clauses approved by the European Commission, where applicable. You can ask us about these safeguards." },
       ] },
       { heading: "How long", blocks: [
@@ -207,6 +234,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Your account data, CV, preferences, application history, application address data and stored emails are kept until you delete your account.",
           "Inactive users’ data is deleted after 12 months without contact.",
           "The campaign you came from is deleted with your account.",
+          "The ad click identifier (fbc), IP address, user agent and page address stored for the sign-up event are deleted when Meta accepts the event or, if it does not, after 30 days from the click or 7 days from the sign-up (whichever comes first), the first time anyone taps a WhatsApp button on our landing pages or starts a conversation with the bot after that deadline.",
           "Security logs are kept only as long as needed to protect the service.",
           "Your ad-measurement consent choice stays in your browser's storage until you change it or clear the site's data.",
         ] },
