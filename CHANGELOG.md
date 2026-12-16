@@ -20,8 +20,8 @@ All notable changes to what legal.tricktic.com serves. The format follows
   WhatsApp number and the Google or Apple sign-in, with the trial's start and
   the applications it used, for two years, only to continue the free trial
   if the person signs up again (wording approved by Daniel 2026-12-16). The
-  legal-basis list names legitimate interest for it (proposed, awaiting
-  Daniel's approval). Effective 2026-12-17 (real behaviour change).
+  legal-basis list names legitimate interest for it (approved by Daniel
+  2026-12-16). Effective 2026-12-17 (real behaviour change).
 
 ## [1.7.1] - 2026-12-14
 
