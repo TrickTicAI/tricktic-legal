@@ -54,6 +54,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Token API rozszerzenia przeglądarki, który łączy rozszerzenie z Twoim kontem.",
         "Logi bezpieczeństwa.",
         "Jeśli trafiasz do nas z reklamy: dane opisane niżej w częściach „Reklamy na Facebooku i Instagramie: strona oopsgothired.com/start”, „Zapis po kliknięciu w reklamę: zdarzenie wysyłane przez nasz serwer” i „Liczenie skuteczności naszych kampanii”.",
+        "Jeśli odwiedzasz nasze strony: statystyki odwiedzin opisane niżej w części „Statystyki odwiedzin naszych stron”.",
       ] },
     ] },
     { heading: "Po co i na jakiej podstawie", blocks: [
@@ -63,6 +64,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Pomiar reklam przez Meta za pomocą Piksela Meta i plików cookie na stronie oopsgothired.com/start prowadzimy wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO).",
         "Zdarzenie rejestracji, które nasz serwer przekazuje Meta, gdy zapiszesz się po kliknięciu w reklamę, wysyłamy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie, które reklamy przyprowadzają osoby faktycznie zapisujące się do usługi, oraz umożliwienie Meta optymalizowania wyświetlania naszych reklam pod kątem zapisów (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw.",
         "Własne liczenie skuteczności naszych kampanii prowadzimy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie efektów własnych reklam (art. 6 ust. 1 lit. f RODO).",
+        "Statystyki odwiedzin naszych stron prowadzimy w naszym prawnie uzasadnionym interesie, jakim jest mierzenie, jak działają nasze strony i kampanie (art. 6 ust. 1 lit. f RODO).",
         "Jednokierunkowy kod opisany w części „Jak długo”, dzięki któremu każda osoba korzysta z bezpłatnego okresu próbnego tylko raz, przechowujemy w naszym prawnie uzasadnionym interesie, jakim jest ochrona usługi przed nadużywaniem okresu próbnego (art. 6 ust. 1 lit. f RODO).",
       ] },
       { type: "paragraph", text: "Dopasowanie ofert i przygotowanie CV są zautomatyzowane, ale to tylko propozycje: to Ty decydujesz, czy i na co aplikujesz. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują skutki prawne lub w podobny sposób istotnie na Ciebie wpływają." },
@@ -81,7 +83,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
       { type: "paragraph", text: "Jeśli w banerze odmówisz, nie wysyłamy Meta żadnych informacji ani o Twojej wizycie, ani o późniejszej rejestracji. Jeśli nie dokonasz wyboru, a trafiasz na tę stronę przez kliknięcie w reklamę i potem zapiszesz się do usługi, nasz serwer wysyła Meta jedno zdarzenie rejestracji opisane w następnej części." },
     ] },
     { heading: "Zapis po kliknięciu w reklamę: zdarzenie wysyłane przez nasz serwer", blocks: [
-      { type: "paragraph", text: "Inne reklamy OopsGotHired prowadzą na stronę join.oopsgothired.com. Ta strona nie zapisuje plików cookie, nie używa pamięci przeglądarki do śledzenia i nie ładuje Piksela Meta ani skryptów reklamowych. Nasz dostawca sieci, Cloudflare, liczy na niej odwiedziny bez plików cookie i bez stałego identyfikatora przeglądarki (Cloudflare Web Analytics). Jej przycisk prowadzi na nasz serwer (oopsgothired.com/start/whatsapp) i przekazuje mu parametry kampanii z adresu strony (utm_*), a jeśli trafiasz przez kliknięcie w reklamę na Facebooku lub Instagramie, także identyfikator kliknięcia (fbclid), który Meta dodaje do adresu." },
+      { type: "paragraph", text: "Inne reklamy OopsGotHired prowadzą na stronę join.oopsgothired.com. Ta strona nie zapisuje plików cookie, nie używa pamięci przeglądarki do śledzenia i nie ładuje Piksela Meta ani skryptów reklamowych. Odwiedziny na niej liczymy bez plików cookie, jak opisano w części „Statystyki odwiedzin naszych stron”. Jej przycisk prowadzi na nasz serwer (oopsgothired.com/start/whatsapp) i przekazuje mu parametry kampanii z adresu strony (utm_*), a jeśli trafiasz przez kliknięcie w reklamę na Facebooku lub Instagramie, także identyfikator kliknięcia (fbclid), który Meta dodaje do adresu." },
       { type: "paragraph", text: "Jeśli adres zawiera identyfikator kliknięcia, nasz serwer zapisuje razem z tym przejściem: identyfikator kliknięcia w formacie Meta (fbc), Twój adres IP, informację o przeglądarce (user agent) i adres strony docelowej (przy przejściu ze strony join.oopsgothired.com zapisujemy ogólny adres oopsgothired.com/start). Dotyczy to każdego przejścia z identyfikatorem kliknięcia, także ze strony oopsgothired.com/start." },
       { type: "paragraph", text: "Jeśli potem rzeczywiście zapiszesz się do usługi, czyli wyślesz botowi na WhatsAppie wiadomość z kodem, nasz serwer wysyła Meta przez Conversions API jedno zdarzenie „CompleteRegistration”, zawierające: identyfikator kliknięcia (fbc), adres IP, informację o przeglądarce (user agent), czas zdarzenia, identyfikator zdarzenia i adres strony. Nie zawiera ono Twojego numeru telefonu, imienia i nazwiska, adresu e-mail, CV ani żadnych zahaszowanych identyfikatorów." },
       { type: "paragraph", text: "Tego zdarzenia nie wysyłamy, jeśli nie trafiasz do nas przez kliknięcie w reklamę albo jeśli przed wysłaniem usuniesz kod z wiadomości na WhatsAppie." },
@@ -93,6 +95,12 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
       { type: "paragraph", text: "Gdy na jednej z naszych stron docelowych (oopsgothired.com/start albo join.oopsgothired.com) stukniesz przycisk, który otwiera WhatsAppa, zapisujemy u siebie parametry kampanii z adresu strony (utm_source, utm_medium, utm_campaign, utm_content, utm_term), informację, czy zgoda na pomiar reklam została udzielona, oraz losowy krótki kod. Kod jest wpisany w wiadomość, którą WhatsApp przygotuje do wysłania; możesz go usunąć przed wysłaniem." },
       { type: "paragraph", text: "Jeśli wyślesz wiadomość z kodem, kod łączy Twoje konto z tą kampanią. Dzięki temu liczymy łącznie dla każdej kampanii, ile osób się zapisało, wysłało CV i złożyło pierwszą aplikację. Powiązanie Twojego konta z kampanią i te zbiorcze liczby zostają u nas: nie przekazujemy ich Meta ani nikomu innemu. Meta otrzymuje tylko zdarzenia opisane w dwóch poprzednich częściach; adres strony, który się w nich znajduje, może zawierać parametry kampanii." },
       { type: "paragraph", text: "Podstawą jest nasz prawnie uzasadniony interes, jakim jest mierzenie efektów własnych reklam (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw, pisząc do nas. Dane te usuwamy razem z kontem. Kody, z których nikt nie skorzystał, zostają tylko jako anonimowe liczby." },
+    ] },
+    { heading: "Statystyki odwiedzin naszych stron", blocks: [
+      { type: "paragraph", text: "Odwiedziny na stronach oopsgothired.com (poza aplikacją internetową i stroną oopsgothired.com/start) oraz join.oopsgothired.com liczymy za pomocą Umami, narzędzia statystyk działającego na naszym własnym serwerze (analytics.trickticmedia.com). Umami nie zapisuje plików cookie ani niczego w pamięci przeglądarki i nie nadaje Ci stałego identyfikatora. Zapisuje: odwiedzone strony, stronę, z której przychodzisz, parametry kampanii z adresu strony (utm_*), rodzaj urządzenia, przeglądarkę i system, rozmiar ekranu, język przeglądarki oraz kraj." },
+      { type: "paragraph", text: "Twojego adresu IP nie zapisujemy. Służy on tylko do ustalenia kraju i do utworzenia jednokierunkowego kodu, który łączy wizyty z tego samego urządzenia i sieci w danym miesiącu kalendarzowym. Kod zmienia się co miesiąc i nie da się z niego odtworzyć adresu IP." },
+      { type: "paragraph", text: "Nasz dostawca sieci, Cloudflare, liczy odwiedziny na tych stronach również w usłudze Cloudflare Web Analytics, bez plików cookie i bez stałego identyfikatora przeglądarki." },
+      { type: "paragraph", text: "Robimy to, aby wiedzieć, które strony i kampanie przyprowadzają odwiedzających i co warto poprawić. Nie łączymy tych statystyk z Twoim kontem i nie przekazujemy ich Meta ani innym firmom reklamowym. Podstawą jest nasz prawnie uzasadniony interes, jakim jest mierzenie, jak działają nasze strony i kampanie (art. 6 ust. 1 lit. f RODO). Możesz wnieść sprzeciw, pisząc do nas." },
     ] },
     { heading: "Pliki cookie i pamięć przeglądarki", blocks: [
       { type: "table", head: ["Nazwa", "Kto i po co", "Jak długo", "Zgoda"], rows: [
@@ -111,6 +119,8 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Meta (WhatsApp Cloud API): przesyła wiadomości między Tobą a botem.",
         "Dostawca modelu AI, Anthropic lub OpenAI, zależnie od tego, którego używamy: otrzymuje tekst Twojego CV i treść ogłoszenia, żeby odczytać CV i przygotować jego wersję pod ofertę.",
         "Cloudflare (Email Routing, Workers i magazyn R2): odbiera i przechowuje e-maile przychodzące na Twój adres do aplikacji.",
+        "Cloudflare (Web Analytics): liczy odwiedziny naszych stron bez plików cookie.",
+        "OVH: serwer (VPS) w Unii Europejskiej, na którym działa nasze narzędzie statystyk Umami.",
         "Amazon Web Services (Amazon SES): wysyła Twoje odpowiedzi do rekruterów i kopie e-maili na Twój prywatny adres.",
       ] },
       { type: "paragraph", text: "Meta otrzymuje dane z naszych stron docelowych tylko w dwóch przypadkach opisanych wyżej: za Twoją zgodą na stronie oopsgothired.com/start oraz jako jedno zdarzenie rejestracji wysyłane przez nasz serwer, gdy zapiszesz się po kliknięciu w reklamę." },
@@ -123,6 +133,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         "Dane o kampanii, z której do nas trafiasz, usuwamy razem z kontem.",
         "Identyfikator kliknięcia w reklamę (fbc), adres IP, user agent i adres strony zapisane na potrzeby zdarzenia rejestracji usuwamy, gdy Meta przyjmie zdarzenie, a jeśli do tego nie dojdzie, po 30 dniach od kliknięcia albo 7 dniach od zapisu (zależnie od tego, co nastąpi wcześniej), przy pierwszym stuknięciu przycisku WhatsAppa na naszych stronach docelowych albo rozpoczęciu rozmowy z botem przez kogokolwiek po tym terminie.",
         "Logi bezpieczeństwa przechowujemy tylko tak długo, jak to potrzebne do ochrony usługi.",
+        "Statystyki odwiedzin w Umami nie są usuwane automatycznie: przechowujemy je, dopóki są nam potrzebne do porównywania wyników w czasie.",
         "Twój wybór dotyczący zgody na pomiar reklam zostaje w pamięci przeglądarki, dopóki go nie zmienisz albo nie wyczyścisz danych strony.",
       ] },
       { type: "paragraph", text: "Gdy usuniesz konto, usuwamy Twoje dane. Aby każda osoba mogła skorzystać z bezpłatnego okresu próbnego tylko raz, przechowujemy jednokierunkowy kod utworzony z Twojego numeru WhatsApp oraz logowania Google lub Apple, razem z datą rozpoczęcia okresu próbnego i liczbą wykorzystanych w nim aplikacji. Z kodu nie da się odtworzyć Twojego numeru ani konta. Przechowujemy go przez dwa lata i używamy wyłącznie po to, by kontynuować Twój okres próbny, jeśli założysz konto ponownie." },
@@ -170,6 +181,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "The browser extension's API token, which links the extension to your account.",
           "Security logs.",
           "If you come to us from an ad: the data described below under “Ads on Facebook and Instagram: the oopsgothired.com/start page”, “Signing up after an ad click: an event sent by our server” and “Counting our own campaigns”.",
+          "If you visit our websites: the visit statistics described below under “Visit statistics for our websites”.",
         ] },
       ] },
       { heading: "Why, and on what legal basis", blocks: [
@@ -179,6 +191,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Advertising measurement by Meta with the Meta Pixel and cookies on the oopsgothired.com/start page happens only with your consent (Art. 6(1)(a)).",
           "The one sign-up event our server sends Meta when you sign up after clicking an ad is sent in our legitimate interest in measuring which ads bring people who actually sign up for the service, and in letting Meta optimise the delivery of our ads for sign-ups (Art. 6(1)(f)). You can object.",
           "Counting the results of our own campaigns is in our legitimate interest in measuring our own advertising (Art. 6(1)(f)).",
+          "Visit statistics for our websites are kept in our legitimate interest in measuring how our websites and campaigns work (Art. 6(1)(f)).",
           "The one-way code described under “How long”, which makes sure each person gets the free trial once, is kept in our legitimate interest in protecting the service from repeated use of the free trial (Art. 6(1)(f)).",
         ] },
         { type: "paragraph", text: "Job matching and CV tailoring are automated, but they are only suggestions: you decide whether and where to apply. We make no decisions about you based solely on automated processing that have legal or similarly significant effects on you." },
@@ -197,7 +210,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         { type: "paragraph", text: "If you refuse in the banner, we send Meta nothing about your visit or your later sign-up. If you make no choice, arrive on this page by clicking an ad and then sign up for the service, our server sends Meta the one sign-up event described in the next part." },
       ] },
       { heading: "Signing up after an ad click: an event sent by our server", blocks: [
-        { type: "paragraph", text: "Other OopsGotHired ads lead to the page join.oopsgothired.com. That page sets no cookies, uses no browser storage for tracking, and loads no Meta Pixel or advertising script. Our network provider, Cloudflare, counts visits to it without cookies and without a persistent browser identifier (Cloudflare Web Analytics). Its button leads to our server (oopsgothired.com/start/whatsapp) and passes on the campaign parameters from the page address (utm_*) and, if you arrive by clicking an ad on Facebook or Instagram, the click identifier (fbclid) that Meta adds to the address." },
+        { type: "paragraph", text: "Other OopsGotHired ads lead to the page join.oopsgothired.com. That page sets no cookies, uses no browser storage for tracking, and loads no Meta Pixel or advertising script. We count visits to it without cookies, as described under “Visit statistics for our websites”. Its button leads to our server (oopsgothired.com/start/whatsapp) and passes on the campaign parameters from the page address (utm_*) and, if you arrive by clicking an ad on Facebook or Instagram, the click identifier (fbclid) that Meta adds to the address." },
         { type: "paragraph", text: "If the address contains a click identifier, our server stores with that visit: the click identifier in Meta's format (fbc), your IP address, your browser's user agent and the landing page address (for a visit from join.oopsgothired.com we store the general address oopsgothired.com/start). This applies to every visit with a click identifier, including from the oopsgothired.com/start page." },
         { type: "paragraph", text: "If you then actually sign up for the service, by sending the bot the WhatsApp message with the code, our server sends Meta one “CompleteRegistration” event through the Conversions API, containing: the click identifier (fbc), the IP address, the user agent, the event time, an event ID and the page address. It does not contain your phone number, name, email address, CV or any hashed identifiers." },
         { type: "paragraph", text: "This event is not sent if you do not arrive by clicking an ad, or if you remove the code from the WhatsApp message before sending it." },
@@ -209,6 +222,12 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         { type: "paragraph", text: "When you tap a button that opens WhatsApp on one of our landing pages (oopsgothired.com/start or join.oopsgothired.com), we store on our side the campaign parameters from the page address (utm_source, utm_medium, utm_campaign, utm_content, utm_term), whether you consented to ad measurement, and a random short code. The code is filled into the message WhatsApp prepares for you to send; you can remove it before sending." },
         { type: "paragraph", text: "If you send the message with the code, the code links your account to that campaign. This lets us count, in total for each campaign, how many people signed up, sent a CV and made a first application. The link between your account and the campaign, and these totals, stay with us: we do not pass them to Meta or anyone else. Meta receives only the events described in the two previous parts; the page address they contain may include the campaign parameters." },
         { type: "paragraph", text: "The legal basis is our legitimate interest in measuring our own advertising (GDPR Art. 6(1)(f)). You can object by writing to us. We delete this data together with your account. Codes that nobody used are kept only as anonymous counts." },
+      ] },
+      { heading: "Visit statistics for our websites", blocks: [
+        { type: "paragraph", text: "We count visits to oopsgothired.com (apart from the web app and the oopsgothired.com/start page) and join.oopsgothired.com with Umami, a statistics tool that runs on our own server (analytics.trickticmedia.com). Umami sets no cookies, stores nothing in your browser and gives you no persistent identifier. It records: the pages you visit, the page you came from, the campaign parameters in the page address (utm_*), your device type, browser and operating system, screen size, browser language and country." },
+        { type: "paragraph", text: "We do not store your IP address. It is used only to work out your country and to create a one-way code that groups visits from the same device and network within a calendar month. The code changes every month and cannot be turned back into your IP address." },
+        { type: "paragraph", text: "Our network provider, Cloudflare, also counts visits to these websites with Cloudflare Web Analytics, without cookies and without a persistent browser identifier." },
+        { type: "paragraph", text: "We do this to know which pages and campaigns bring visitors and what to improve. We do not link these statistics to your account, and we do not pass them to Meta or any other advertising company. The legal basis is our legitimate interest in measuring how our websites and campaigns work (GDPR Art. 6(1)(f)). You can object by writing to us." },
       ] },
       { heading: "Cookies and browser storage", blocks: [
         { type: "table", head: ["Name", "Who and why", "How long", "Consent"], rows: [
@@ -227,6 +246,8 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "Meta (WhatsApp Cloud API): carries messages between you and the bot.",
           "The AI model provider, Anthropic or OpenAI, whichever we use: receives the text of your CV and of the job ad, to read your CV and tailor it to the job.",
           "Cloudflare (Email Routing, Workers and R2 storage): receives and stores email sent to your application address.",
+          "Cloudflare (Web Analytics): counts visits to our websites without cookies.",
+          "OVH: the server (VPS) in the European Union that runs our Umami statistics tool.",
           "Amazon Web Services (Amazon SES): sends your replies to recruiters and copies of emails to your personal address.",
         ] },
         { type: "paragraph", text: "Meta receives data from our landing pages only in the two cases described above: with your consent on the oopsgothired.com/start page, and as the one sign-up event our server sends when you sign up after clicking an ad." },
@@ -239,6 +260,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
           "The campaign you came from is deleted with your account.",
           "The ad click identifier (fbc), IP address, user agent and page address stored for the sign-up event are deleted when Meta accepts the event or, if it does not, after 30 days from the click or 7 days from the sign-up (whichever comes first), the first time anyone taps a WhatsApp button on our landing pages or starts a conversation with the bot after that deadline.",
           "Security logs are kept only as long as needed to protect the service.",
+          "Visit statistics in Umami are not deleted automatically: we keep them as long as we need them to compare results over time.",
           "Your ad-measurement consent choice stays in your browser's storage until you change it or clear the site's data.",
         ] },
         { type: "paragraph", text: "When you delete your account, we delete your data. To make sure each person gets the free trial once, we keep a one-way code made from your WhatsApp number and your Google or Apple sign-in, together with when your trial started and how many applications it used. The code cannot be turned back into your number or account. We keep it for two years and use it only to continue your trial if you sign up again." },
