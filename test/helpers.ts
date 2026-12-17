@@ -94,7 +94,9 @@ export function tables(html: string): Table[] {
 export function trackerProblems(html: string): string[] {
   const problems: string[] = [];
   if (/<script\b/i.test(html)) problems.push("has a <script> element");
-  if (/gtag|dataLayer|umami|googletagmanager|cloudflareinsights|beacon\.min\.js/i.test(html)) {
+  // A notice may name a tool in its text (OopsGotHired names Umami); a tag
+  // carries its loader or its attributes, which is what this looks for.
+  if (/gtag|dataLayer|umami\.(js|track)|data-website-id|analytics\.trickticmedia\.com\/script|googletagmanager|cloudflareinsights|beacon\.min\.js/i.test(html)) {
     problems.push("mentions an analytics tag");
   }
   if (/cc-main/.test(html)) problems.push("has a cookie-consent container");

@@ -11,6 +11,25 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.7.3] - DRAFT, not yet approved
+
+### Changed
+
+- OopsGotHired privacy notice (ogh-umami): DRAFT for Daniel's approval; do
+  not merge before it. A new part, "Statystyki odwiedzin naszych stron" /
+  "Visit statistics for our websites", says that oopsgothired.com's website
+  pages (not the web app or /start) and join.oopsgothired.com count visits
+  with our own cookieless Umami (analytics.trickticmedia.com) and with
+  Cloudflare Web Analytics. It lists what Umami records and says the IP
+  address is not stored and the visit code rotates monthly. The legal basis is
+  legitimate interest. The retention is the host's real setting: no automatic
+  deletion. The join.oopsgothired.com paragraph now points to that part
+  instead of naming Cloudflare for that page alone. The legal-basis list,
+  "What we process", the processor list (Cloudflare Web Analytics, OVH) and
+  "How long" each gain one line. The tracker guard in the tests now looks
+  for tags (`umami.js`, `data-website-id`, the tracker URL) instead of the
+  word "umami", which the notice now names.
+
 ## [1.7.2] - 2026-12-17
 
 ### Changed
