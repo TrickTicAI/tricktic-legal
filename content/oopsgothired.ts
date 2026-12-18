@@ -25,7 +25,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   appName: "OopsGotHired",
   lang: "pl",
   title: "Polityka prywatności OopsGotHired",
-  lastUpdated: "Ostatnia aktualizacja: 17 grudnia 2026 r.",
+  lastUpdated: "Ostatnia aktualizacja: 18 grudnia 2026 r.",
   description:
     "Jak OopsGotHired przetwarza dane osobowe. How OopsGotHired processes personal data.",
   intro: [
@@ -117,7 +117,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
       { type: "list", items: [
         "HOSTKEY: serwer (VPS) we Francji, na którym działa usługa i jej baza danych.",
         "Meta (WhatsApp Cloud API): przesyła wiadomości między Tobą a botem.",
-        "Dostawca modelu AI, Anthropic lub OpenAI, zależnie od tego, którego używamy: otrzymuje tekst Twojego CV i treść ogłoszenia, żeby odczytać CV i przygotować jego wersję pod ofertę.",
+        "Dostawca modelu AI, Anthropic lub OpenAI, zależnie od tego, którego używamy: otrzymuje tekst Twojego CV i treść ogłoszenia, żeby odczytać CV i przygotować jego wersję pod ofertę. Gdy zadasz botowi na WhatsAppie pytanie albo napiszesz wiadomość, z którą nie radzą sobie jego stałe reguły, dostawca otrzymuje też tę wiadomość, Twoje ustawienia i ostatnią listę ofert, żeby wybrać odpowiedź. Wcześniej usuwamy z niej adresy e-mail, linki, numery telefonu i Twoją nazwę z WhatsAppa.",
         "Cloudflare (Email Routing, Workers i magazyn R2): odbiera i przechowuje e-maile przychodzące na Twój adres do aplikacji.",
         "Cloudflare (Web Analytics): liczy odwiedziny naszych stron bez plików cookie.",
         "OVH: serwer (VPS) w Unii Europejskiej, na którym działa nasze narzędzie statystyk Umami.",
@@ -154,7 +154,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
   translations: [{
     lang: "en",
     title: "OopsGotHired Privacy Notice",
-    lastUpdated: "Last updated: December 17, 2026",
+    lastUpdated: "Last updated: December 18, 2026",
     intro: [
       { type: "paragraph", text: "This notice explains how we process your personal data when you use OopsGotHired: a job assistant on WhatsApp, a web app and a Chrome browser extension, and when you visit the pages our ads lead to." },
       { type: "paragraph", text: "This is the English version of the Polish text above, with the same content." },
@@ -244,7 +244,7 @@ export const oopsGotHiredPrivacyPolicy: AppDocument = {
         { type: "list", items: [
           "HOSTKEY: the server (VPS) in France that runs the service and its database.",
           "Meta (WhatsApp Cloud API): carries messages between you and the bot.",
-          "The AI model provider, Anthropic or OpenAI, whichever we use: receives the text of your CV and of the job ad, to read your CV and tailor it to the job.",
+          "The AI model provider, Anthropic or OpenAI, whichever we use: receives the text of your CV and of the job ad, to read your CV and tailor it to the job. When you type a question to the WhatsApp bot, or a message its fixed rules cannot handle, the provider also receives that message, your job settings and your latest job list, to choose a reply. We first remove email addresses, links, phone numbers and your WhatsApp name from the message.",
           "Cloudflare (Email Routing, Workers and R2 storage): receives and stores email sent to your application address.",
           "Cloudflare (Web Analytics): counts visits to our websites without cookies.",
           "OVH: the server (VPS) in the European Union that runs our Umami statistics tool.",

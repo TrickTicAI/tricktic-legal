@@ -11,6 +11,16 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.7.4] - 2026-12-18
+
+### Changed
+
+- OopsGotHired privacy notice (DJOB-148, DJob PR #239): the AI model provider
+  entry says that the provider also receives a WhatsApp message the bot's fixed
+  rules cannot handle, with the job settings and the latest job list, and what
+  we remove from the message first (wording approved by Daniel 2026-12-18).
+  Publish before the bot's AI model is switched on.
+
 ## [1.7.3] - DRAFT, not yet approved
 
 ### Changed
