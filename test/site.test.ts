@@ -116,6 +116,9 @@ describe("site structure", () => {
           ].includes(url)) ||
           (page.path.startsWith("/oopsgothired/") && [
             "https://legal.tricktic.com/oopsgothired/privacy",
+          ].includes(url)) ||
+          (page.path.startsWith("/jewelry/") && [
+            "https://legal.tricktic.com/jewelry/privacy",
           ].includes(url));
         assert.ok(allowed, `unexpected URL in an attribute: ${url}`);
       }
@@ -138,11 +141,13 @@ describe("site structure", () => {
       "/tricktic-studio/privacy",
       "/tricktic-crm/privacy",
       "/oopsgothired/privacy",
+      "/jewelry/privacy",
       "/tricktic-dictate/terms",
       "/tricktic-ade/terms",
       "/tricktic-studio/terms",
       "/tricktic-crm/terms",
       "/oopsgothired/terms",
+      "/jewelry/terms",
       "/tricktic-dictate/security",
     ]);
   });

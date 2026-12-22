@@ -11,6 +11,14 @@ All notable changes to what legal.tricktic.com serves. The format follows
 - Live on legal.tricktic.com since 2026-10-05. The repository moved to the
   TrickTicAI organization, which has verified tricktic.com for GitHub Pages.
 
+## [1.8.0] - 2026-12-22
+
+### Added
+
+- Jewelry Studio (jewelry.tricktic.com, private test): privacy policy at
+  `/jewelry/privacy` and terms of service at `/jewelry/terms`. Needed for its
+  Google sign-in. Draft until Daniel approves the wording; merging publishes.
+
 ## [1.7.4] - 2026-12-18
 
 ### Changed

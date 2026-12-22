@@ -13,6 +13,8 @@ a static site at **https://legal.tricktic.com** by GitHub Pages.
 | TrickTic-CRM pilot terms | https://legal.tricktic.com/tricktic-crm/terms |
 | OopsGotHired privacy notice (Polish and English) | https://legal.tricktic.com/oopsgothired/privacy |
 | OopsGotHired terms of service (Polish and English) | https://legal.tricktic.com/oopsgothired/terms |
+| Jewelry Studio privacy policy | https://legal.tricktic.com/jewelry/privacy |
+| Jewelry Studio terms of service | https://legal.tricktic.com/jewelry/terms |
 | TrickTic Timer privacy policy | https://legal.tricktic.com/tricktic-timer/privacy |
 | TrickTic Dictate privacy policy | https://legal.tricktic.com/tricktic-dictate/privacy |
 | TrickTic Dictate terms of use | https://legal.tricktic.com/tricktic-dictate/terms |
