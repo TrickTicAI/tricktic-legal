@@ -8,6 +8,7 @@ import { trickticAdePrivacyPolicy, trickticAdeTermsOfUse } from "./tricktic-ade.
 import { trickticStudioPrivacyPolicy, trickticStudioTermsOfUse } from "./tricktic-studio.ts";
 import { trickticCrmPrivacyPolicy, trickticCrmTermsOfUse } from "./tricktic-crm.ts";
 import { oopsGotHiredPrivacyPolicy, oopsGotHiredTermsOfService } from "./oopsgothired.ts";
+import { jewelryPrivacyPolicy, jewelryTermsOfUse } from "./jewelry.ts";
 import type { AppDocument, AppPrivacyPolicy } from "./types";
 
 export type {
@@ -38,6 +39,7 @@ export const appPrivacyPolicies: readonly AppPrivacyPolicy[] = [
   trickticStudioPrivacyPolicy,
   trickticCrmPrivacyPolicy,
   oopsGotHiredPrivacyPolicy,
+  jewelryPrivacyPolicy,
 ];
 
 // Terms of use at /<slug>/terms and security policies at /<slug>/security.
@@ -49,6 +51,7 @@ export const appTermsOfUse: readonly AppDocument[] = [
   trickticStudioTermsOfUse,
   trickticCrmTermsOfUse,
   oopsGotHiredTermsOfService,
+  jewelryTermsOfUse,
 ];
 export const appSecurityPolicies: readonly AppDocument[] = [
   trickticDictateSecurityPolicy,
